@@ -1,0 +1,7 @@
+quantity,checks_before,passed_before,checks_after,passed_after,max_difference_before,max_difference_after,tolerance
+A: committed result values vs clean re-run,17283,17283,1232,1232,0.0,0.0,"0, 1e-09, 1e-06"
+C: independent oracle vs re-run,71,71,71,71,4.82687012098066e-06,4.82687012098066e-06,"1e-09, 1e-06, 1e-05"
+C2: oracle vs metafor at REML threshold 1e-12,29,29,29,29,5.38224272492846e-13,5.38224272492846e-13,1e-09
+C-power: corrected power table,,,8,8,,0.0,0
+C3: independent selection-model likelihood,,,17,17,,5.97168470978273e-05,1e-04
+TOTAL,17383,17383,1357,1357,,,

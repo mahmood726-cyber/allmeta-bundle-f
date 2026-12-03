@@ -1,0 +1,3 @@
+"ma_id","scenario","rounding_mode","quantity","app","oracle","oracle_reason"
+"CD014574_pub2_data__A22","raw_extraction","adaptive","exceeds_adaptive","FALSE","TRUE",""
+"CD014574_pub2_data__A22","raw_extraction","fixed_1dp","exceeds_adaptive","FALSE","TRUE",""

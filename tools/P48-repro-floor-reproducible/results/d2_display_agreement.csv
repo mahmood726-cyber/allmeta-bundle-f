@@ -1,0 +1,6 @@
+"stratum","n","disagree","pct","lo","hi"
+"all (analysis scale)",7533,1501,19.93,19.04,20.84
+"binary (log OR scale)",6687,1267,18.95,18.03,19.9
+"binary (OR scale)",6687,1494,22.34,21.36,23.36
+"continuous (MD)",734,201,27.38,24.28,30.72
+"giv",112,33,29.46,21.82,38.47

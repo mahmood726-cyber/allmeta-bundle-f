@@ -1,0 +1,419 @@
+{
+ "note": "Every number used in the paper, with the file that holds it. validate.R re-evaluates each expr against the run and fails on any difference.",
+ "values": [
+  {
+   "id": "G1_original",
+   "expr": "gate_counts$G1_original",
+   "value": "467820/482880",
+   "source": "results/gate_counts.json"
+  },
+  {
+   "id": "G1_original_A3",
+   "expr": "gate_counts$G1_original_A3",
+   "value": "467822/482880",
+   "source": "results/gate_counts.json"
+  },
+  {
+   "id": "G1_fixed",
+   "expr": "gate_counts$G1_fixed",
+   "value": "482878/482880",
+   "source": "results/gate_counts.json"
+  },
+  {
+   "id": "G1_fixed_A3",
+   "expr": "gate_counts$G1_fixed_A3",
+   "value": "482880/482880",
+   "source": "results/gate_counts.json"
+  },
+  {
+   "id": "G1_fixed_eps",
+   "expr": "gate_counts$G1_fixed_eps",
+   "value": "481953/482880",
+   "source": "results/gate_counts.json"
+  },
+  {
+   "id": "G1_fixed_eps_A3",
+   "expr": "gate_counts$G1_fixed_eps_A3",
+   "value": "481955/482880",
+   "source": "results/gate_counts.json"
+  },
+  {
+   "id": "G2",
+   "expr": "gate_counts$G2",
+   "value": "13/13",
+   "source": "results/gate_counts.json"
+  },
+  {
+   "id": "planted",
+   "expr": "gate_counts$planted",
+   "value": "4/4 rejected",
+   "source": "results/gate_counts.json"
+  },
+  {
+   "id": "selfchecks",
+   "expr": "gate_counts$selfchecks",
+   "value": "576960/576960",
+   "source": "results/gate_counts.json"
+  },
+  {
+   "id": "round_R_vs_app_differ",
+   "expr": "gate_counts$oracle_meta$round_R_vs_app_differ",
+   "value": 964,
+   "source": "results/oracle-selfchecks-meta.json"
+  },
+  {
+   "id": "round_R_vs_app_n",
+   "expr": "gate_counts$oracle_meta$round_R_vs_app_n",
+   "value": 1041016,
+   "source": "results/oracle-selfchecks-meta.json"
+  },
+  {
+   "id": "app_original.MAs",
+   "expr": "headlines$app_original[headlines$quantity==\"MAs\"]",
+   "value": 7545,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "app_original.reviews",
+   "expr": "headlines$app_original[headlines$quantity==\"reviews\"]",
+   "value": 595,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "app_original.rows",
+   "expr": "headlines$app_original[headlines$quantity==\"rows\"]",
+   "value": 60360,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "app_original.focus_rows",
+   "expr": "headlines$app_original[headlines$quantity==\"focus_rows\"]",
+   "value": 7545,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "app_original.fixed_failures",
+   "expr": "headlines$app_original[headlines$quantity==\"fixed_failures\"]",
+   "value": 1079,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "app_original.fixed_pct",
+   "expr": "headlines$app_original[headlines$quantity==\"fixed_pct\"]",
+   "value": 14.3,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "app_original.adaptive_pct",
+   "expr": "headlines$app_original[headlines$quantity==\"adaptive_pct\"]",
+   "value": 14.3,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "app_original.fixed_failures_binary",
+   "expr": "headlines$app_original[headlines$quantity==\"fixed_failures_binary\"]",
+   "value": 862,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "app_original.fixed_pct_binary",
+   "expr": "headlines$app_original[headlines$quantity==\"fixed_pct_binary\"]",
+   "value": 12.9,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "app_original.fixed_failures_continuous",
+   "expr": "headlines$app_original[headlines$quantity==\"fixed_failures_continuous\"]",
+   "value": 186,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "app_original.fixed_pct_continuous",
+   "expr": "headlines$app_original[headlines$quantity==\"fixed_pct_continuous\"]",
+   "value": 25,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "app_original.fixed_failures_giv",
+   "expr": "headlines$app_original[headlines$quantity==\"fixed_failures_giv\"]",
+   "value": 31,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "app_original.fixed_pct_giv",
+   "expr": "headlines$app_original[headlines$quantity==\"fixed_pct_giv\"]",
+   "value": 27,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "app_original.undefined_focus",
+   "expr": "headlines$app_original[headlines$quantity==\"undefined_focus\"]",
+   "value": 371,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "app_original.fail_by_threshold_only",
+   "expr": "headlines$app_original[headlines$quantity==\"fail_by_threshold_only\"]",
+   "value": 708,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "app_original.n_binary",
+   "expr": "headlines$app_original[headlines$quantity==\"n_binary\"]",
+   "value": 6687,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "app_original.n_continuous",
+   "expr": "headlines$app_original[headlines$quantity==\"n_continuous\"]",
+   "value": 743,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "app_original.n_giv",
+   "expr": "headlines$app_original[headlines$quantity==\"n_giv\"]",
+   "value": 115,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "oracle.fixed_failures",
+   "expr": "headlines$oracle[headlines$quantity==\"fixed_failures\"]",
+   "value": 751,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "oracle.fixed_pct",
+   "expr": "headlines$oracle[headlines$quantity==\"fixed_pct\"]",
+   "value": 10,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "oracle.fixed_failures_binary",
+   "expr": "headlines$oracle[headlines$quantity==\"fixed_failures_binary\"]",
+   "value": 556,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "oracle.fixed_pct_binary",
+   "expr": "headlines$oracle[headlines$quantity==\"fixed_pct_binary\"]",
+   "value": 8.3,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "oracle.fixed_failures_continuous",
+   "expr": "headlines$oracle[headlines$quantity==\"fixed_failures_continuous\"]",
+   "value": 163,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "oracle.fixed_pct_continuous",
+   "expr": "headlines$oracle[headlines$quantity==\"fixed_pct_continuous\"]",
+   "value": 21.9,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "oracle.fixed_failures_giv",
+   "expr": "headlines$oracle[headlines$quantity==\"fixed_failures_giv\"]",
+   "value": 32,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "oracle.fixed_pct_giv",
+   "expr": "headlines$oracle[headlines$quantity==\"fixed_pct_giv\"]",
+   "value": 27.8,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "oracle.undefined_focus",
+   "expr": "headlines$oracle[headlines$quantity==\"undefined_focus\"]",
+   "value": 12,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "oracle.fail_by_threshold_only",
+   "expr": "headlines$oracle[headlines$quantity==\"fail_by_threshold_only\"]",
+   "value": 739,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "oracle.near_threshold_all_rows",
+   "expr": "headlines$oracle[headlines$quantity==\"near_threshold_all_rows\"]",
+   "value": 6,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "oracle.oracle_fixed_pct_wilson_lo",
+   "expr": "headlines$oracle[headlines$quantity==\"oracle_fixed_pct_wilson_lo\"]",
+   "value": 9.3,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "oracle.oracle_fixed_pct_wilson_hi",
+   "expr": "headlines$oracle[headlines$quantity==\"oracle_fixed_pct_wilson_hi\"]",
+   "value": 10.65,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "app_fixed.fixed_failures",
+   "expr": "headlines$app_fixed[headlines$quantity==\"fixed_failures\"]",
+   "value": 751,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "app_fixed.fixed_pct",
+   "expr": "headlines$app_fixed[headlines$quantity==\"fixed_pct\"]",
+   "value": 10,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "app_fixed.undefined_focus",
+   "expr": "headlines$app_fixed[headlines$quantity==\"undefined_focus\"]",
+   "value": 12,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "app_fixed_eps.fixed_failures",
+   "expr": "headlines$app_fixed_eps[headlines$quantity==\"fixed_failures\"]",
+   "value": 742,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "app_fixed_eps.fixed_pct",
+   "expr": "headlines$app_fixed_eps[headlines$quantity==\"fixed_pct\"]",
+   "value": 9.8,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "app_fixed_eps.fixed_failures_continuous",
+   "expr": "headlines$app_fixed_eps[headlines$quantity==\"fixed_failures_continuous\"]",
+   "value": 155,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "app_fixed_eps.fixed_pct_continuous",
+   "expr": "headlines$app_fixed_eps[headlines$quantity==\"fixed_pct_continuous\"]",
+   "value": 20.9,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "app_fixed_eps.fixed_failures_giv",
+   "expr": "headlines$app_fixed_eps[headlines$quantity==\"fixed_failures_giv\"]",
+   "value": 31,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "app_fixed_eps.fixed_pct_giv",
+   "expr": "headlines$app_fixed_eps[headlines$quantity==\"fixed_pct_giv\"]",
+   "value": 27,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "app_fixed_eps.undefined_focus",
+   "expr": "headlines$app_fixed_eps[headlines$quantity==\"undefined_focus\"]",
+   "value": 0,
+   "source": "results/headlines.csv"
+  },
+  {
+   "id": "d2.all (analysis scale).n",
+   "expr": "d2$n[d2$stratum==\"all (analysis scale)\"]",
+   "value": 7533,
+   "source": "results/d2_display_agreement.csv"
+  },
+  {
+   "id": "d2.all (analysis scale).disagree",
+   "expr": "d2$disagree[d2$stratum==\"all (analysis scale)\"]",
+   "value": 1501,
+   "source": "results/d2_display_agreement.csv"
+  },
+  {
+   "id": "d2.all (analysis scale).pct",
+   "expr": "d2$pct[d2$stratum==\"all (analysis scale)\"]",
+   "value": 19.93,
+   "source": "results/d2_display_agreement.csv"
+  },
+  {
+   "id": "d2.binary (OR scale).n",
+   "expr": "d2$n[d2$stratum==\"binary (OR scale)\"]",
+   "value": 6687,
+   "source": "results/d2_display_agreement.csv"
+  },
+  {
+   "id": "d2.binary (OR scale).disagree",
+   "expr": "d2$disagree[d2$stratum==\"binary (OR scale)\"]",
+   "value": 1494,
+   "source": "results/d2_display_agreement.csv"
+  },
+  {
+   "id": "d2.binary (OR scale).pct",
+   "expr": "d2$pct[d2$stratum==\"binary (OR scale)\"]",
+   "value": 22.34,
+   "source": "results/d2_display_agreement.csv"
+  },
+  {
+   "id": "d2.continuous (MD).n",
+   "expr": "d2$n[d2$stratum==\"continuous (MD)\"]",
+   "value": 734,
+   "source": "results/d2_display_agreement.csv"
+  },
+  {
+   "id": "d2.continuous (MD).disagree",
+   "expr": "d2$disagree[d2$stratum==\"continuous (MD)\"]",
+   "value": 201,
+   "source": "results/d2_display_agreement.csv"
+  },
+  {
+   "id": "d2.continuous (MD).pct",
+   "expr": "d2$pct[d2$stratum==\"continuous (MD)\"]",
+   "value": 27.38,
+   "source": "results/d2_display_agreement.csv"
+  },
+  {
+   "id": "d2.giv.n",
+   "expr": "d2$n[d2$stratum==\"giv\"]",
+   "value": 112,
+   "source": "results/d2_display_agreement.csv"
+  },
+  {
+   "id": "d2.giv.disagree",
+   "expr": "d2$disagree[d2$stratum==\"giv\"]",
+   "value": 33,
+   "source": "results/d2_display_agreement.csv"
+  },
+  {
+   "id": "d2.giv.pct",
+   "expr": "d2$pct[d2$stratum==\"giv\"]",
+   "value": 29.46,
+   "source": "results/d2_display_agreement.csv"
+  },
+  {
+   "id": "G2.all_match",
+   "expr": "sum(g2$match)",
+   "value": 13,
+   "source": "results/G2-provenance.csv"
+  },
+  {
+   "id": "xt.focus app fail & oracle not",
+   "expr": "xt$n[xt$item==\"focus app fail & oracle not\"]",
+   "value": 336,
+   "source": "results/focus_crosstab_original_vs_oracle.csv"
+  },
+  {
+   "id": "xt.focus oracle fail & app not",
+   "expr": "xt$n[xt$item==\"focus oracle fail & app not\"]",
+   "value": 8,
+   "source": "results/focus_crosstab_original_vs_oracle.csv"
+  },
+  {
+   "id": "xt.focus app NaN & oracle defined",
+   "expr": "xt$n[xt$item==\"focus app NaN & oracle defined\"]",
+   "value": 371,
+   "source": "results/focus_crosstab_original_vs_oracle.csv"
+  },
+  {
+   "id": "xt.focus both defined & truth differs",
+   "expr": "xt$n[xt$item==\"focus both defined & truth differs\"]",
+   "value": 0,
+   "source": "results/focus_crosstab_original_vs_oracle.csv"
+  }
+ ]
+}

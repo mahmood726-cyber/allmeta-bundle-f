@@ -1,0 +1,7 @@
+"category","checks","passed"
+"S1_dl_closed_form",4380,4380
+"S2_reml_pi_vs_metafor_test_t",1752,1752
+"S3_reml_class_independent",876,876
+"S3_reml_tau2_independent",876,876
+"S4_tau2zero_pi_wider_than_zci",573,573
+"S5_hksj_floor_vs_metafor_adhoc",1740,1740

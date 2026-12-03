@@ -1,0 +1,78 @@
+23:59 start free=2.62
+R: R version 4.6.0 (2026-04-24 ucrt) 
+libPaths: C:/Program Files/R/R-4.6.0/library 
+metafor 5.2.1 
+dplyr 1.2.1 
+corpus sha256 fa074f7c0f4a822cbe60e94587fe2bf94fd3f8996f8c6d74cc99fd3117890fae OK (both snapshots)
+
+== original pipeline: clean re-run ==
+analysis   OK
+bayes      OK
+selection  OK
+editorial  OK
+figures    OK
+  block A         17283/17283  passed (pinned 17283)
+  block C            71/71     passed (pinned 71)
+  block C2           29/29     passed (pinned 29)
+original pipeline: 17383/17383 checks passed -> GATE PASS
+-- planted defect P1 (must FAIL)
+  block A         17283/17283  passed (pinned 17283)
+  block C            70/71     passed (pinned 71)
+  block C2           29/29     passed (pinned 29)
+   original P1: 17382/17383 -> GATE FAIL (expected)
+-- planted defect P2 (must FAIL)
+  block A         17283/17283  passed (pinned 17283)
+  block C            67/67     passed (pinned 71)
+  block C2           29/29     passed (pinned 29)
+   original P2: 17379/17379 -> GATE FAIL (expected)
+-- planted defect P3 (must FAIL)
+  block A         17283/17283  passed (pinned 17283)
+  block C            50/71     passed (pinned 71)
+  block C2           29/29     passed (pinned 29)
+   original P3: 17362/17383 -> GATE FAIL (expected)
+
+== fixed pipeline: clean re-run ==
+analysis   OK
+bayes      OK
+selection  OK
+editorial  OK
+figures    OK
+  statistical check (not counted): Gibbs mu 0.0171 vs quadrature 0.0171; tau 0.3401 vs 0.3410 -> OK
+  block A'         1232/1232   passed (pinned 1232)
+  block C            71/71     passed (pinned 71)
+  block C2           29/29     passed (pinned 29)
+  block C-power       8/8      passed (pinned 8)
+  block C3           17/17     passed (pinned 17)
+fixed pipeline: 1357/1357 checks passed -> GATE PASS
+-- planted defect P1 (must FAIL)
+  statistical check (not counted): Gibbs mu 0.0171 vs quadrature 0.0171; tau 0.3401 vs 0.3410 -> OK
+  block A'         1232/1232   passed (pinned 1232)
+  block C            70/71     passed (pinned 71)
+  block C2           29/29     passed (pinned 29)
+  block C-power       8/8      passed (pinned 8)
+  block C3           17/17     passed (pinned 17)
+   fixed P1: 1356/1357 -> GATE FAIL (expected)
+-- planted defect P2 (must FAIL)
+  statistical check (not counted): Gibbs mu 0.0171 vs quadrature 0.0171; tau 0.3401 vs 0.3410 -> OK
+  block A'         1232/1232   passed (pinned 1232)
+  block C            67/67     passed (pinned 71)
+  block C2           29/29     passed (pinned 29)
+  block C-power       8/8      passed (pinned 8)
+  block C3           17/17     passed (pinned 17)
+   fixed P2: 1353/1353 -> GATE FAIL (expected)
+-- planted defect P3 (must FAIL)
+  statistical check (not counted): Gibbs mu 0.0171 vs quadrature 0.0171; tau 0.3401 vs 0.3410 -> OK
+  block A'         1232/1232   passed (pinned 1232)
+  block C            51/71     passed (pinned 71)
+  block C2           29/29     passed (pinned 29)
+  block C-power       8/8      passed (pinned 8)
+  block C3           17/17     passed (pinned 17)
+   fixed P3: 1337/1357 -> GATE FAIL (expected)
+
+Ledger B, 102 stated numbers vs original re-run: reproduced 89, not reproduced 11, no source 2; 16 reproduced numbers come from a defective or mislabelled step
+Runtime: 309 seconds
+Original pipeline (b84f90a): 17383/17383 checks passed
+Fixed pipeline (0ca6f4f):    1357/1357 checks passed
+VALIDATION PASSED (all counts match expected/paper_values.csv; 6/6 planted defects rejected)
+exit=0
+00:04 end

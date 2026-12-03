@@ -1,0 +1,7 @@
+work/
+corpus/data595/
+corpus/_clone/
+captured/*.csv
+__pycache__/
+*.pyc
+.Rhistory

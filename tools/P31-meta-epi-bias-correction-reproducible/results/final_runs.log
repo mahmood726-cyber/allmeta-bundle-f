@@ -1,0 +1,169 @@
+23:02 ok free=2.89
+=== original fresh ===
+analysis   OK
+bayes      OK
+selection  OK
+editorial  OK
+figures    OK
+Block A         17283/17283  passed (pinned 17283)
+Block C            71/71     passed (pinned 71)
+Block C2           29/29     passed (pinned 29)
+Pinned counts: match 
+Ledger B (manuscript numbers vs this run): NO SOURCE 2; NOT REPRODUCED 11; REPRODUCED 89 
+[original] 17383/17383 checks passed -> GATE PASS
+
+exit=0
+23:03 ok free=2.82
+=== original P1 ===
+Block A         17283/17283  passed (pinned 17283)
+Block C            71/71     passed (pinned 71)
+Block C2           29/29     passed (pinned 29)
+Pinned counts: match 
+Ledger B (manuscript numbers vs this run): NO SOURCE 2; NOT REPRODUCED 11; REPRODUCED 89 
+[original] 17383/17383 checks passed -> GATE PASS
+
+exit=0
+23:04 ok free=2.8
+=== original P2 ===
+Block A         17283/17283  passed (pinned 17283)
+Block C            67/67     passed (pinned 71)
+Block C2           29/29     passed (pinned 29)
+Pinned counts: MISMATCH 
+Ledger B (manuscript numbers vs this run): NO SOURCE 2; NOT REPRODUCED 11; REPRODUCED 89 
+[original] 17379/17379 checks passed -> GATE FAIL
+[1] path ref  got  diff tol 
+<0 rows> (or 0-length row.names)
+
+exit=1
+23:04 ok free=2.8
+=== original P3 ===
+Block A         17283/17283  passed (pinned 17283)
+Block C            50/71     passed (pinned 71)
+Block C2           29/29     passed (pinned 29)
+Pinned counts: match 
+Ledger B (manuscript numbers vs this run): NO SOURCE 2; NOT REPRODUCED 11; REPRODUCED 89 
+[original] 17362/17383 checks passed -> GATE FAIL
+                    path                    ref                   got
+17294              re_QE     293.15070445955683    293.15070211214021
+17302             pet_b0    -0.1430105704070421  -0.14301056585777858
+17303             pet_b1    0.82660193891905631   0.82660187145275033
+17308           pet_cilb   -0.18456688990609582   -0.1845668853568323
+17309           pet_ciub   -0.10145425090798836  -0.10145424635872485
+17310           peese_b0  -0.098739713030773807 -0.098739711235917932
+17311           peese_b1     1.8940288551064788    1.8940286246309854
+17316         peese_cilb   -0.12843383291358712  -0.12843383111873125
+17317         peese_ciub  -0.069045593147960493 -0.069045591353104618
+17318             lim_b0    -0.1430105704070421  -0.14301056585777858
+17319             lim_b1    0.82660193891905631   0.82660187145275088
+17321           lim_cilb   -0.23818678787787678  -0.23818678340807364
+17322           lim_ciub    -0.0478343529362074  -0.04783434830748351
+17323             lim_p0  0.0039246380995137525 0.0039246391879636314
+17324             lim_p1   0.069440050795492869  0.069440073097788491
+17331 di_formula_maxdiff 2.0244069576236257e-06                     0
+17349         gibbs_mean   0.032849897259635448  0.032849887892830158
+17350           gibbs_sd    0.33301307540743402    0.3330130739767489
+17351         gibbs_q025   -0.62762369223990311  -0.62762370578262727
+17352         gibbs_q975    0.69649013140112814   0.69649012269349275
+17353     gibbs_tau_mean     3.6010420807150938    3.6010420492399424
+              diff   tol
+17294 8.007542e-09 1e-09
+17302 4.549264e-09 1e-09
+17303 6.746631e-08 1e-09
+17308 4.549264e-09 1e-09
+17309 4.549264e-09 1e-09
+17310 1.794856e-09 1e-09
+17311 1.216853e-07 1e-09
+17316 1.794856e-09 1e-09
+17317 1.794856e-09 1e-09
+17318 4.549264e-09 1e-09
+17319 6.746631e-08 1e-09
+17321 4.469803e-09 1e-09
+17322 4.628724e-09 1e-09
+17323 1.088450e-09 1e-09
+17324 2.230230e-08 1e-09
+17331 2.024407e-06 1e-06
+17349 9.366805e-09 1e-09
+17350 1.430685e-09 1e-09
+17351 1.354272e-08 1e-09
+17352 8.707635e-09 1e-09
+17353 8.740567e-09 1e-09
+
+exit=1
+23:05 ok free=2.8
+=== fixed fresh ===
+analysis   OK
+bayes      OK
+selection  OK
+editorial  OK
+figures    OK
+Statistical check (not in N/N): Gibbs mu 0.0171 vs quadrature 0.0171; tau 0.3401 vs 0.3410 -> OK
+Block A'         1232/1232   passed (pinned 1232)
+Block C            71/71     passed (pinned 71)
+Block C2           29/29     passed (pinned 29)
+Block C-power       8/8      passed (pinned 8)
+Block C3           17/17     passed (pinned 17)
+Pinned counts: match 
+Ledger B (manuscript numbers vs this run): NO SOURCE 2; NOT REPRODUCED 19; REPRODUCED 81 
+[fixed] 1357/1357 checks passed -> GATE PASS
+
+exit=0
+23:25 ok free=2.59
+=== fixed fresh 2 ===
+analysis   OK
+bayes      OK
+selection  OK
+editorial  OK
+figures    OK
+Statistical check (not in N/N): Gibbs mu 0.0171 vs quadrature 0.0171; tau 0.3401 vs 0.3410 -> OK
+Block A'         1232/1232   passed (pinned 1232)
+Block C            71/71     passed (pinned 71)
+Block C2           29/29     passed (pinned 29)
+Block C-power       8/8      passed (pinned 8)
+Block C3           17/17     passed (pinned 17)
+Pinned counts: match 
+Ledger B (manuscript numbers vs this run): NO SOURCE 2; NOT REPRODUCED 19; REPRODUCED 81 
+[fixed] 1357/1357 checks passed -> GATE PASS
+
+exit=0
+23:34 ok free=2.74
+=== fixed P1 ===
+Statistical check (not in N/N): Gibbs mu 0.0171 vs quadrature 0.0171; tau 0.3401 vs 0.3410 -> OK
+Block A'         1232/1232   passed (pinned 1232)
+Block C            71/71     passed (pinned 71)
+Block C2           29/29     passed (pinned 29)
+Block C-power       8/8      passed (pinned 8)
+Block C3           17/17     passed (pinned 17)
+Pinned counts: match 
+Ledger B (manuscript numbers vs this run): NO SOURCE 2; NOT REPRODUCED 19; REPRODUCED 81 
+[fixed] 1357/1357 checks passed -> GATE PASS
+
+exit=0
+23:34 ok free=2.75
+=== tests on e3c7e31 (expect FAIL) ===
+[1] TRUE TRUE
+T1 selection models stored with finite estimates             FAIL
+T1 no 'non-numeric argument' crash in selection log          FAIL
+T2 Gibbs posterior mean of mu within 0.01 of quadrature      FAIL
+T2 Gibbs posterior mean of tau within 0.02 of quadrature     FAIL
+T3 power at RoR 0.90 uses the correct pooled SE              FAIL
+T4 no row labelled 'Limit meta-analysis' for the weighted lm FAIL
+T4 conjugate row not labelled plain 'Bayesian'               FAIL
+
+7 failure(s)
+
+exit=1
+23:53 ok free=2.69
+=== tests on 0ca6f4f (expect PASS) ===
+[1] TRUE TRUE
+T1 selection models stored with finite estimates             PASS
+T1 no 'non-numeric argument' crash in selection log          PASS
+T2 Gibbs posterior mean of mu within 0.01 of quadrature      PASS
+T2 Gibbs posterior mean of tau within 0.02 of quadrature     PASS
+T3 power at RoR 0.90 uses the correct pooled SE              PASS
+T4 no row labelled 'Limit meta-analysis' for the weighted lm PASS
+T4 conjugate row not labelled plain 'Bayesian'               PASS
+
+0 failure(s)
+
+exit=0
+ALL DONE

@@ -1,0 +1,9 @@
+{
+  "title": "Rounding-floor audit of Cochrane meta-analyses: validation archive (repro-floor-reproducible)",
+  "upload_type": "software",
+  "version": "1.1.0",
+  "license": "MIT",
+  "description": "Pre-registered validation of the repro-floor-atlas engine (round per-study inputs, re-pool by inverse-variance fixed effect, classify the pooled-value change against a rounding threshold) against R metafor 5.2.1 on the Pairwise70 corpus (595 Cochrane reviews, 7,545 meta-analyses on the tool's unit; under post hoc amendment A4, 21,288 meta-analyses on the Cochrane comparison-by-analysis unit). The corpus is fetched by script and verified by sha256; it is not redistributed. Validated source: <REPRO_FLOOR_ATLAS_RELEASE> (<REPRO_FLOOR_ATLAS_RELEASE_DOI>).",
+  "creators": [{"name": "Ahmad, Mahmood"}],
+  "related_identifiers": [{"identifier": "<REPRO_FLOOR_ATLAS_RELEASE_DOI>", "relation": "isSupplementTo", "scheme": "doi"}]
+}

@@ -1,0 +1,27 @@
+"corpus","item","n"
+"C501","files",501
+"C501","eligible (k>=3)",403
+"C501","no_primary: no analysis rows",0
+"C501","no_primary: primary analysis < 3 rows",79
+"C501","no_primary: < 3 valid studies",19
+"C501","  of which exactly 2 valid studies (PI defined under t_(k-1), excluded by app)",9
+"C501","load_error",0
+"C501","duplicate review_id among eligible (extra copies)",0
+"C501","duplicate review_id among all files (extra copies)",0
+"C501","REML non-estimable",0
+"C501","tau2 = 0 (DL)",146
+"C501","tau2 = 0 (REML)",120
+"C501","default z-based predict() PI identical to CI (REML)",120
+"C595","files",595
+"C595","eligible (k>=3)",473
+"C595","no_primary: no analysis rows",0
+"C595","no_primary: primary analysis < 3 rows",98
+"C595","no_primary: < 3 valid studies",24
+"C595","  of which exactly 2 valid studies (PI defined under t_(k-1), excluded by app)",13
+"C595","load_error",0
+"C595","duplicate review_id among eligible (extra copies)",3
+"C595","duplicate review_id among all files (extra copies)",4
+"C595","REML non-estimable",0
+"C595","tau2 = 0 (DL)",168
+"C595","tau2 = 0 (REML)",139
+"C595","default z-based predict() PI identical to CI (REML)",139

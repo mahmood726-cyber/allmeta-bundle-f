@@ -1,0 +1,14 @@
+"claim","claimed","rerun","source","match"
+"MAs",7545,7545,"README/E156 body",TRUE
+"reviews",595,595,"README/E156 body",TRUE
+"rows",60360,60360,"commit 9decfd2/dashboard JSON",TRUE
+"focus_rows",7545,7545,"dashboard JSON",TRUE
+"fixed_failures",1079,1079,"dashboard JSON",TRUE
+"adaptive_failures",1079,1079,"dashboard JSON",TRUE
+"fixed_pct",14.3,14.3,"README/dashboard/E156 S4",TRUE
+"adaptive_pct",14.3,14.3,"README/dashboard",TRUE
+"fixed_pct_binary",12.9,12.9,"baseline.json/E156 S4",TRUE
+"fixed_pct_continuous",25,25,"baseline.json/E156 S4 (25-27%)",TRUE
+"fixed_pct_giv",27,27,"baseline.json/E156 S4 (25-27%)",TRUE
+"smoke fixture rows (80)",80,80,"tests/fixtures/smoke_10_mas.json",TRUE
+"dashboard drill-down rows (50)",50,50,"docs/index.html",TRUE

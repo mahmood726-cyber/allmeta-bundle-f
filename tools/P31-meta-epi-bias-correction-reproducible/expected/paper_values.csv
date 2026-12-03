@@ -1,0 +1,8 @@
+name,value
+original_passed,17383
+original_checks,17383
+fixed_passed,1357
+fixed_checks,1357
+ledger_reproduced,89
+ledger_not_reproduced,11
+ledger_no_source,2

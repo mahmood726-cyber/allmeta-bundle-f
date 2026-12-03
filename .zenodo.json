@@ -1,0 +1,45 @@
+{
+  "upload_type": "software",
+  "title": "How often do browser re-implementations of meta-analysis methods disagree with R, and how?: validation archive",
+  "description": "Validation archives added by the allmeta flagship paper F (how often browser re-implementations of meta-analysis methods disagree with R, and how). Contains four per-tool validation archives, each unchanged at a pinned commit: meta-epidemiological bias-correction pipeline audit (P31), prediction-interval gap in Cochrane meta-analyses (P44), rounding floor of recomputed pooled estimates (P48, also in bundle B8) and specification-curve collapse (P64). The per-tool archives of the rest of the series are in the bundle archives B1-B9 and are not copied here. SOURCES.json gives the source repository, commit and git tree hash of each; verify_bundle.py checks every file against MANIFEST.sha256 and each folder against its pinned git tree.",
+  "creators": [
+    {
+      "name": "Woo, Andrew"
+    },
+    {
+      "name": "Oyewole, Arun"
+    },
+    {
+      "name": "Muhumuza, Christine"
+    },
+    {
+      "name": "Thakur, Audric"
+    },
+    {
+      "name": "Yusuf, Muhammad Murtala"
+    },
+    {
+      "name": "Ahmad, Irfan"
+    },
+    {
+      "name": "Izataku, David"
+    },
+    {
+      "name": "Mirera, Idah Mokeira"
+    },
+    {
+      "name": "Ahmad, Mahmood",
+      "orcid": "0000-0001-9107-3704"
+    }
+  ],
+  "license": "MIT",
+  "version": "1.0.0",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24515927",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    }
+  ]
+}

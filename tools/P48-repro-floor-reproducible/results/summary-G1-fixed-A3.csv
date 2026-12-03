@@ -1,0 +1,11 @@
+"quantity","n","passed"
+"truth_pooled",60360,60360
+"rounded_pooled",60360,60360
+"delta",60360,60360
+"exceeds_fixed",60360,60360
+"exceeds_adaptive",60360,60360
+"declared_dp",60360,60360
+"k",60360,60360
+"data_type",60360,60360
+"coverage_missing_or_extra_key",0,0
+"TOTAL",482880,482880

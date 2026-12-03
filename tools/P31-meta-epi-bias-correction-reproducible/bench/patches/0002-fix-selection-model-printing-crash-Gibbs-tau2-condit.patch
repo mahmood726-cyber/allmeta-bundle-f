@@ -1,0 +1,269 @@
+From 0ca6f4f6cb39e034c620ae33846cdcabdb08e18b Mon Sep 17 00:00:00 2001
+From: Mahmood Ahmad <mahmood726@gmail.com>
+Date: Wed, 21 Oct 2026 22:33:02 +0100
+Subject: [PATCH 2/2] fix: selection-model printing crash, Gibbs tau2
+ conditional, power SE, method labels
+
+- FIX_SELECTION_MODELS.R: coef() of a selmodel fit is a list, so round(coef(x)) threw
+  'non-numeric argument' after every successful fit and the script reported failure.
+  Use x$beta[1]; store all fits; replace the hard-coded 'models failed' narrative.
+- BAYESIAN_MCMC_ANALYSIS.R: tau2 step used sum((y-mu)^2/(2v)); replaced by a
+  data-augmentation Gibbs sampler with the correct inverse-gamma full conditional.
+- EDITORIAL_REVISIONS_ALL.R: pooled SE sqrt((se^2 + tau2)/k), not sqrt(se^2/k + tau2).
+- ANALYSIS_57_REAL_DATA_ONLY.R / GENERATE_FIGURES.R: weighted lm(y ~ se) relabelled
+  'PET (multiplicative WLS)'; closed-form row relabelled 'Conjugate fixed-effect'.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ code/analysis/ANALYSIS_57_REAL_DATA_ONLY.R |  5 +-
+ code/analysis/BAYESIAN_MCMC_ANALYSIS.R     | 19 +++--
+ code/analysis/EDITORIAL_REVISIONS_ALL.R    |  4 +-
+ code/analysis/FIX_SELECTION_MODELS.R       | 99 +++++++++-------------
+ code/figures/GENERATE_FIGURES.R            |  4 +-
+ 5 files changed, 64 insertions(+), 67 deletions(-)
+
+diff --git a/code/analysis/ANALYSIS_57_REAL_DATA_ONLY.R b/code/analysis/ANALYSIS_57_REAL_DATA_ONLY.R
+index 9d481c7..765704f 100644
+--- a/code/analysis/ANALYSIS_57_REAL_DATA_ONLY.R
++++ b/code/analysis/ANALYSIS_57_REAL_DATA_ONLY.R
+@@ -182,9 +182,12 @@ cat("COMPREHENSIVE METHOD COMPARISON (N=57 REAL DATA)\n")
+ cat("=============================================================\n\n")
+ 
+ comparison_table <- data.frame(
++  # Labels corrected October 2026: lm(ror_log ~ ror_se, weights = 1/se^2) is PET with a multiplicative
++  # dispersion term (not Ruecker's limit meta-analysis), and the closed-form row combines a fixed-effect
++  # likelihood with a N(0, 0.5^2) prior (it is not the random-effects MCMC model).
+   Method = c("Standard RE", "Hartung-Knapp", "PET-adjusted",
+              ifelse(!is.null(peese_model), "PEESE-adjusted", NA),
+-             "Limit meta-analysis", "Bayesian"),
++             "PET (multiplicative WLS)", "Conjugate fixed-effect"),
+   RoR = c(
+     round(exp(coef(ma_standard)), 3),
+     round(exp(coef(ma_hk)), 3),
+diff --git a/code/analysis/BAYESIAN_MCMC_ANALYSIS.R b/code/analysis/BAYESIAN_MCMC_ANALYSIS.R
+index 04a3171..6380f92 100644
+--- a/code/analysis/BAYESIAN_MCMC_ANALYSIS.R
++++ b/code/analysis/BAYESIAN_MCMC_ANALYSIS.R
+@@ -211,16 +211,23 @@ if (!exists("brms_worked") || !brms_worked) {
+ 
+   cat("Running Gibbs sampler...\n")
+ 
++  # Data-augmentation Gibbs sampler: study-level true effects theta_i are sampled explicitly.
++  # (Before October 2026 the tau2 step used sum((yi - mu)^2 / (2*vi)), which is not the full
++  # conditional of tau2 in the random-effects model; posterior tau was ~3.6 against a REML tau of ~0.35.)
++  theta <- yi
+   for (iter in 1:n_iter) {
+-    # Update mu (effect)
+-    wi <- 1 / (vi + tau2)
+-    mu_var <- 1 / (sum(wi) + 1/prior_tau2_mu)
+-    mu_mean <- mu_var * (sum(wi * yi) + prior_mu/prior_tau2_mu)
++    # Update theta_i | mu, tau2, y
++    th_var <- 1 / (1/vi + 1/tau2)
++    theta <- rnorm(k, th_var * (yi/vi + mu/tau2), sqrt(th_var))
++
++    # Update mu (effect) | theta, tau2
++    mu_var <- 1 / (k/tau2 + 1/prior_tau2_mu)
++    mu_mean <- mu_var * (sum(theta)/tau2 + prior_mu/prior_tau2_mu)
+     mu <- rnorm(1, mu_mean, sqrt(mu_var))
+ 
+-    # Update tau2 (heterogeneity)
++    # Update tau2 (heterogeneity) | theta, mu: inverse-gamma full conditional
+     shape_post <- prior_tau2_shape + k/2
+-    scale_post <- prior_tau2_scale + sum((yi - mu)^2 / (2*vi))
++    scale_post <- prior_tau2_scale + sum((theta - mu)^2) / 2
+     tau2 <- 1/rgamma(1, shape_post, scale_post)
+ 
+     # Store
+diff --git a/code/analysis/EDITORIAL_REVISIONS_ALL.R b/code/analysis/EDITORIAL_REVISIONS_ALL.R
+index a07da62..de2f29c 100644
+--- a/code/analysis/EDITORIAL_REVISIONS_ALL.R
++++ b/code/analysis/EDITORIAL_REVISIONS_ALL.R
+@@ -139,7 +139,9 @@ mean_tau2 <- 0.1258  # From analysis
+ # Function to calculate power
+ calculate_power <- function(true_ror, n, mean_se, tau2, alpha = 0.05) {
+   true_log_ror <- log(true_ror)
+-  se_pooled <- sqrt(mean_se^2 / n + tau2)
++  # SE of the random-effects pooled estimate: sqrt((typical within-study variance + tau2) / k).
++  # (Before October 2026 tau2 was not divided by k, which made the power ~5-10% for every effect size.)
++  se_pooled <- sqrt((mean_se^2 + tau2) / n)
+   z_crit <- qnorm(1 - alpha/2)
+   power <- pnorm(true_log_ror / se_pooled - z_crit) + pnorm(-true_log_ror / se_pooled - z_crit)
+   return(power)
+diff --git a/code/analysis/FIX_SELECTION_MODELS.R b/code/analysis/FIX_SELECTION_MODELS.R
+index 8d8b9f1..7e4da6d 100644
+--- a/code/analysis/FIX_SELECTION_MODELS.R
++++ b/code/analysis/FIX_SELECTION_MODELS.R
+@@ -68,8 +68,8 @@ tryCatch({
+                          steps = c(0.05, 1.0))
+ 
+   cat("✓ 2-parameter model SUCCESS\n")
+-  cat("  Adjusted estimate:", round(coef(sel_2param), 3), "\n")
+-  cat("  Adjusted RoR:", round(exp(coef(sel_2param)), 3), "\n")
++  cat("  Adjusted estimate:", round(sel_2param$beta[1], 3), "\n")
++  cat("  Adjusted RoR:", round(exp(sel_2param$beta[1]), 3), "\n")
+   cat("  95% CI:", round(exp(sel_2param$ci.lb), 3), "to",
+       round(exp(sel_2param$ci.ub), 3), "\n")
+   cat("  Selection weights:\n")
+@@ -91,8 +91,8 @@ if (!exists("sel_2param_worked") || !sel_2param_worked) {
+                           delta = c(1, 0.5))
+ 
+     cat("✓ Fixed weights model SUCCESS\n")
+-    cat("  Adjusted estimate:", round(coef(sel_fixed), 3), "\n")
+-    cat("  Adjusted RoR:", round(exp(coef(sel_fixed)), 3), "\n\n")
++    cat("  Adjusted estimate:", round(sel_fixed$beta[1], 3), "\n")
++    cat("  Adjusted RoR:", round(exp(sel_fixed$beta[1]), 3), "\n\n")
+ 
+     sel_fixed_worked <- TRUE
+   }, error = function(e) {
+@@ -114,8 +114,8 @@ tryCatch({
+   sel_beta <- selmodel(ma_standard, type = "beta")
+ 
+   cat("✓ Beta model SUCCESS\n")
+-  cat("  Adjusted estimate:", round(coef(sel_beta), 3), "\n")
+-  cat("  Adjusted RoR:", round(exp(coef(sel_beta)), 3), "\n")
++  cat("  Adjusted estimate:", round(sel_beta$beta[1], 3), "\n")
++  cat("  Adjusted RoR:", round(exp(sel_beta$beta[1]), 3), "\n")
+   cat("  95% CI:", round(exp(sel_beta$ci.lb), 3), "to",
+       round(exp(sel_beta$ci.ub), 3), "\n")
+   cat("  Beta parameters:\n")
+@@ -142,6 +142,7 @@ step_configs <- list(
+   c(0.025, 0.1, 1.0)
+ )
+ 
++sel_steps <- list()
+ for (i in seq_along(step_configs)) {
+   steps <- step_configs[[i]]
+   cat("Testing steps:", paste(steps, collapse=", "), "\n")
+@@ -150,7 +151,8 @@ for (i in seq_along(step_configs)) {
+     sel_test <- selmodel(ma_standard, type = "stepfun", steps = steps,
+                          verbose = FALSE)
+ 
+-    cat("  ✓ SUCCESS - RoR:", round(exp(coef(sel_test)), 3), "\n\n")
++    cat("  ✓ SUCCESS - RoR:", round(exp(sel_test$beta[1]), 3), "\n\n")
++    sel_steps[[paste(steps, collapse = ",")]] <- sel_test
+   }, error = function(e) {
+     cat("  ✗ FAILED:", e$message, "\n\n")
+   })
+@@ -181,64 +183,47 @@ tryCatch({
+ })
+ 
+ # ============================================================
+-# EXPLANATION OF FAILURES
++# SUMMARY OF SELECTION MODEL FITS
+ # ============================================================
++# Before October 2026 this section stated that every selection model had failed. The models
++# fitted; the script crashed while printing round(coef(x)), because coef() of a selmodel object
++# is a list (beta, delta). The summary is now computed from the fits themselves.
++
++sel_fit_summary <- function(m) list(
++  estimate = m$beta[1], se = m$se, ci.lb = m$ci.lb, ci.ub = m$ci.ub,
++  RoR = exp(m$beta[1]), RoR.ci = exp(c(m$ci.lb, m$ci.ub)),
++  delta = m$delta, LRT = m$LRT, LRTp = m$LRTp, tau2 = m$tau2, steps = m$steps)
++
++selection_models <- list()
++if (exists("sel_2param")) selection_models[["stepfun 0.05,1"]] <- sel_fit_summary(sel_2param)
++if (exists("sel_beta")) selection_models[["beta"]] <- sel_fit_summary(sel_beta)
++for (nm in names(sel_steps)) selection_models[[paste("stepfun", nm)]] <- sel_fit_summary(sel_steps[[nm]])
++
++cat("=============================================================
++")
++cat("SELECTION MODEL RESULTS
++")
++cat("=============================================================
++
++")
++cat(sprintf("%-26s %8s %18s %10s
++", "Model", "RoR", "95% CI", "LRT p"))
++for (nm in names(selection_models)) {
++  m <- selection_models[[nm]]
++  cat(sprintf("%-26s %8.3f %8.3f to %6.3f %10.4f
++", nm, m$RoR, m$RoR.ci[1], m$RoR.ci[2], m$LRTp))
++}
++cat("
++Fitted:", length(selection_models), "selection model(s).
+ 
+-cat("=============================================================\n")
+-cat("ANALYSIS OF WHY MODELS FAILED\n")
+-cat("=============================================================\n\n")
+-
+-cat("Potential reasons for selection model failures:\n\n")
+-
+-cat("1. SAMPLE SIZE (N=57)\n")
+-cat("   - Selection models need large samples (typically N>100)\n")
+-cat("   - With N=57, not enough data to reliably estimate selection weights\n\n")
+-
+-cat("2. P-VALUE DISTRIBUTION\n")
+-cat("   - Sparse data in some p-value intervals\n")
+-cat("   - Models may fail if intervals have <5 studies\n\n")
+-
+-cat("3. HIGH HETEROGENEITY (I² = 91.2%)\n")
+-cat("   - Selection models assume homogeneity or moderate heterogeneity\n")
+-cat("   - Very high heterogeneity violates model assumptions\n\n")
+-
+-cat("4. DATA TYPE (RATIO OF RATIOS)\n")
+-cat("   - Selection models developed for standard effect sizes\n")
+-cat("   - May not be appropriate for meta-epidemiological RoR data\n\n")
+-
+-cat("5. CONVERGENCE ISSUES\n")
+-cat("   - Optimization may fail with complex likelihood surfaces\n")
+-cat("   - Initial values may be poor\n\n")
+-
+-cat("=============================================================\n")
+-cat("RECOMMENDATIONS\n")
+-cat("=============================================================\n\n")
+-
+-cat("For meta-epidemiological data with N=57:\n\n")
+-
+-cat("✓ APPROPRIATE METHODS:\n")
+-cat("  1. PET-PEESE (works well, p < 0.001)\n")
+-cat("  2. Limit meta-analysis (robust)\n")
+-cat("  3. Trim-and-fill (if converged)\n")
+-cat("  4. Egger's test (diagnostic only)\n\n")
+-
+-cat("✗ PROBLEMATIC METHODS:\n")
+-cat("  1. Selection models (insufficient sample size)\n")
+-cat("  2. P-curve analysis (needs p < 0.05 studies)\n")
+-cat("  3. P-uniform (sample size requirements)\n\n")
+-
+-cat("CONCLUSION:\n")
+-cat("  Selection models are NOT appropriate for N=57 meta-epidemiological data\n")
+-cat("  PET-PEESE and limit meta-analysis are the best options\n")
+-cat("  Results from these methods are VALID and should be reported\n\n")
++")
+ 
+ # Save results
+ save_results <- list(
+   n = nrow(data_sel),
+   p_value_dist = table(cut(data_sel$p_value, breaks = c(0, 0.025, 0.05, 0.5, 1))),
+   ma_standard = ma_standard,
+-  selection_models_appropriate = FALSE,
+-  recommended_methods = c("PET-PEESE", "Limit meta-analysis", "Trim-and-fill")
++  selection_models = selection_models
+ )
+ 
+ if (exists("taf_model")) {
+diff --git a/code/figures/GENERATE_FIGURES.R b/code/figures/GENERATE_FIGURES.R
+index 7069686..ab0dbf0 100644
+--- a/code/figures/GENERATE_FIGURES.R
++++ b/code/figures/GENERATE_FIGURES.R
+@@ -202,7 +202,7 @@ ci_lower <- comparison$CI_lower
+ ci_upper <- comparison$CI_upper
+ 
+ # Create colors: bias-corrected in blue, unadjusted in gray
+-colors <- ifelse(grepl("adjusted|Limit|Trim|Bayesian", methods), "steelblue", "gray70")
++colors <- ifelse(grepl("adjusted|PET|Trim|Conjugate", methods), "steelblue", "gray70")
+ 
+ # Bar plot
+ bp <- barplot(rors,
+@@ -227,7 +227,7 @@ for (i in 1:length(rors)) {
+ abline(h = 1.0, lty = 2, lwd = 2, col = "red")
+ 
+ # Add median line for bias-corrected methods
+-bias_corrected <- rors[grepl("adjusted|Limit|Bayesian", methods)]
++bias_corrected <- rors[grepl("adjusted|PET|Conjugate", methods)]
+ median_bc <- median(bias_corrected[!is.na(bias_corrected)])
+ abline(h = median_bc, lty = 3, lwd = 2, col = "blue")
+ 
+-- 
+2.56.0.windows.2
+

@@ -1,0 +1,177 @@
+{
+  "bundle": "allmeta-bundle-f",
+  "intended_repo": "https://github.com/mahmood726-cyber/allmeta-bundle-f",
+  "title": "How often do browser re-implementations of meta-analysis methods disagree with R, and how?",
+  "note": "tools/<folder>/ is the exact file tree of the per-tool archive at the pinned commit (git archive, no .git). Nothing inside tools/ was added or changed. verify_bundle.py recomputes each folder's git tree hash.",
+  "tools": [
+    {
+      "paper": "P31",
+      "title": "Re-running a meta-epidemiological bias-correction pipeline in R: exact reproduction, four code defects and a changed conclusion",
+      "archive_repo": "meta-epi-bias-correction-reproducible",
+      "folder": "P31-meta-epi-bias-correction-reproducible",
+      "source": "https://github.com/mahmood726-cyber/meta-epi-bias-correction-reproducible",
+      "commit": "8917e341e8fe4a11f0e63a3a2469f524e352522e",
+      "commit_date": "2026-11-27T21:34:30Z",
+      "tag": null,
+      "tree_sha": "a2739c264c8097661fabe53cfc22311b25d4a890",
+      "file_count": 180,
+      "executable_files": [],
+      "archive_doi": null,
+      "archive_doi_check": "No per-tool DOI: public repository, no GitHub release (checked 3 Dec 2026).",
+      "allmeta_release_cited": "v1.10.0 (10.5281/zenodo.24515927), named in the archive's CITATION.cff as the series release (the audited pipeline is not an allmeta page)",
+      "licence": "MIT (LICENSE)",
+      "version_choice": "Priority 2: public GitHub default-branch HEAD 8917e34 (release-metadata commit on the original c64c179/8ffadbe history). The P31 fact sheet plans a later archive version with the t interval (not made yet).",
+      "verifier": [
+        {
+          "command": "python analysis/verify_archive.py",
+          "result": "ARCHIVE PASS (exit 0): 179 files match SOURCE_SHA256.json; app/original (35 files) and app/fixed (36 files) match their git blobs; original + patches == fixed; allmeta release and DOI filled. Rscript validate.R not run."
+        }
+      ]
+    },
+    {
+      "paper": "P44",
+      "title": "The prediction gap: how often significant Cochrane meta-analyses have prediction intervals spanning no effect, and how the answer depends on the formula",
+      "archive_repo": "prediction-gap-reproducible",
+      "folder": "P44-prediction-gap-reproducible",
+      "source": "local only (not on GitHub): baseimage C:\\Users\\User\\lanes\\p44-prediction-gap\\prediction-gap-reproducible, HEAD 408eaf2 (re-checked 3 Dec 2026, clean); full history copied read-only on 27 Nov 2026 to stage2\\prediction-gap-reproducible",
+      "commit": "408eaf259b974f20c2a7ee4bfe1a6d20f9a6d566",
+      "commit_date": "2026-11-02T22:36:23Z",
+      "tag": null,
+      "tree_sha": "6145409329ca55d0880074a30417e95ac73a35cd",
+      "file_count": 62,
+      "executable_files": [],
+      "archive_doi": null,
+      "archive_doi_check": "No per-tool DOI: the archive has never been published.",
+      "allmeta_release_cited": "not an allmeta page (repository prediction-gap); CITATION.cff keeps <PREDICTION_GAP_RELEASE>/<PREDICTION_GAP_RELEASE_DOI>",
+      "licence": "MIT (LICENSE)",
+      "version_choice": "Priority 3: stage2 repo = baseimage HEAD 408eaf2. The P44 fact sheet names no archive commit ('DOI to be added').",
+      "verifier": [
+        {
+          "command": "python -I verify_archive.py",
+          "result": "verify_archive: 61 files listed, 0 problems (exit 0). R validation not run."
+        }
+      ]
+    },
+    {
+      "paper": "P48",
+      "title": "Sensitivity of recomputed fixed-effect pooled estimates to rounding of study-level data in 21,288 Cochrane analyses: a check of a rounding-floor tool against metafor (data folded into F)",
+      "archive_repo": "repro-floor-reproducible",
+      "folder": "P48-repro-floor-reproducible",
+      "source": "local only (not on GitHub): baseimage C:\\Users\\User\\lanes\\p48-reprofloor\\repro-floor-reproducible, full history copied read-only by git bundle on 3 Dec 2026. Same commit and tree as tools/P48-repro-floor-reproducible in allmeta-bundle-b8.",
+      "commit": "3dd0a2d5b55dbf02cea9cd7a0920b4457f12c03f",
+      "commit_date": "2026-12-01T22:43:23Z",
+      "tag": "v1.1.0 (local tag)",
+      "tree_sha": "6faa17447b4c49f358e22914a46f45feb191eabd",
+      "file_count": 177,
+      "executable_files": [],
+      "archive_doi": null,
+      "archive_doi_check": "No per-tool DOI: the archive has never been published.",
+      "allmeta_release_cited": "not applicable (no allmeta page); the archive's own CITATION.cff and .zenodo.json keep unfilled placeholders for the repro-floor-atlas and MetaAudit releases",
+      "licence": "MIT (LICENSE)",
+      "version_choice": "The plan folds the P48 data into F; v1.1.0 = 3dd0a2d is the version P48_REFROZEN_2026-11-28.md names (unit B).",
+      "verifier": [
+        {
+          "command": "python verify_archive.py",
+          "result": "verify_archive: 176 files listed, 0 problems (exit 0; same tree as run for B8). R/validate.R not run."
+        }
+      ]
+    },
+    {
+      "paper": "P64",
+      "title": "Pooling a specification curve naively manufactures false robustness: a simulation check of a mixture correction",
+      "archive_repo": "speccollapse-reproducible",
+      "folder": "P64-speccollapse-reproducible",
+      "source": "local only (not on GitHub): baseimage C:\\Users\\User\\lanes\\p64-speccollapse\\speccollapse-reproducible, HEAD 834234a (re-checked 3 Dec 2026, clean); full history copied read-only on 27 Nov 2026 to stage2\\speccollapse-reproducible",
+      "commit": "834234a8b543cefee3eae0ae8945b97c96587ea5",
+      "commit_date": "2026-11-07T09:37:25Z",
+      "tag": null,
+      "tree_sha": "05b340a48f44cad3282cacac4c94b67d6bd35bc5",
+      "file_count": 65,
+      "executable_files": [],
+      "archive_doi": null,
+      "archive_doi_check": "No per-tool DOI: the archive has never been published.",
+      "allmeta_release_cited": "unfilled: CITATION.cff keeps <ALLMETA_RELEASE>/<ALLMETA_RELEASE_DOI> (allmeta commit 93870dbc) and <ATLAS_RELEASE>/<ATLAS_RELEASE_DOI> (spec-collapse-atlas commit 525a5f2)",
+      "licence": "MIT (LICENSE)",
+      "version_choice": "Priority 3: stage2 repo = baseimage HEAD 834234a, the commit the P64 fact sheet names (fact 157 and 192).",
+      "verifier": [
+        {
+          "command": "python -I verify_archive.py",
+          "result": "verify_archive: 64 files listed, 0 problems (exit 0). R validation not run."
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "paper": "B1-B9 per-tool archives",
+      "title": "every validation of the series",
+      "reason": "Not copied: they are in the bundle archives mahmood726-cyber/allmeta-bundle-b1 ... allmeta-bundle-b9 (related, DOI pending), listed in README.md and SOURCES.json (related_bundles)."
+    },
+    {
+      "paper": "P66",
+      "title": "allmeta: a validated browser-only toolkit for evidence synthesis (framework; folded into F)",
+      "reason": "No archive exists: P66 is a draft (skeleton + checked draft 29 Nov). Its evidence is the allmeta parity ledger, which is inside the allmeta repository at release v1.10.0 (DOI 10.5281/zenodo.24515927, referenced in .zenodo.json)."
+    },
+    {
+      "paper": "F (own material)",
+      "title": "fault-coding scheme, two-coder classification, rates and analysis code",
+      "reason": "Not yet produced (wave 3; FLAG tasks due 29 Jan 2027). The only inputs are working tables in the dictation folder (FLAGSHIP_FAULTS_INPUT_2026-12-02.md, RESTRUCTURE_2026-12-02/summary.md section 4), which are a first coding by the lane, not validated archive material, so they are not included."
+    }
+  ],
+  "related_bundles": [
+    {
+      "bundle": "B1",
+      "repo": "mahmood726-cyber/allmeta-bundle-b1",
+      "relation": "related; F re-uses its validations",
+      "doi": "pending"
+    },
+    {
+      "bundle": "B2",
+      "repo": "mahmood726-cyber/allmeta-bundle-b2",
+      "relation": "related; F re-uses its validations",
+      "doi": "pending"
+    },
+    {
+      "bundle": "B3",
+      "repo": "mahmood726-cyber/allmeta-bundle-b3",
+      "relation": "related; F re-uses its validations",
+      "doi": "pending"
+    },
+    {
+      "bundle": "B4",
+      "repo": "mahmood726-cyber/allmeta-bundle-b4",
+      "relation": "related; F re-uses its validations",
+      "doi": "pending"
+    },
+    {
+      "bundle": "B5",
+      "repo": "mahmood726-cyber/allmeta-bundle-b5",
+      "relation": "related; F re-uses its validations",
+      "doi": "pending"
+    },
+    {
+      "bundle": "B6",
+      "repo": "mahmood726-cyber/allmeta-bundle-b6",
+      "relation": "related; F re-uses its validations",
+      "doi": "pending"
+    },
+    {
+      "bundle": "B7",
+      "repo": "mahmood726-cyber/allmeta-bundle-b7",
+      "relation": "related; F re-uses its validations",
+      "doi": "pending"
+    },
+    {
+      "bundle": "B8",
+      "repo": "mahmood726-cyber/allmeta-bundle-b8",
+      "relation": "related; F re-uses its validations; P48 duplicated here",
+      "doi": "pending"
+    },
+    {
+      "bundle": "B9",
+      "repo": "mahmood726-cyber/allmeta-bundle-b9",
+      "relation": "related; F re-uses its validations",
+      "doi": "pending"
+    }
+  ]
+}

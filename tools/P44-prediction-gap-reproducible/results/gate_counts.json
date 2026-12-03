@@ -1,0 +1,37 @@
+{
+  "oracle_selfchecks": {
+    "passed": 10197,
+    "total": 10197
+  },
+  "G1_original": {
+    "passed": 38188,
+    "total": 38188
+  },
+  "G2_original": {
+    "passed": 861,
+    "total": 3504
+  },
+  "G1_fixed": {
+    "passed": 38188,
+    "total": 38188
+  },
+  "G2_fixed": {
+    "passed": 3504,
+    "total": 3504
+  },
+  "G3_provenance": {
+    "passed": 14065,
+    "total": 14065
+  },
+  "stated_numbers_matching": {
+    "passed": 20,
+    "total": 21
+  },
+  "engine_61c7cc3_identical": true,
+  "planted": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true
+  }
+}

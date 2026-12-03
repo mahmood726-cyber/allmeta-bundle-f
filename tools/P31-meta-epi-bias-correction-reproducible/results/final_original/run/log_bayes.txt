@@ -1,0 +1,77 @@
+=============================================================
+BAYESIAN MCMC META-ANALYSIS (STAN)
+=============================================================
+
+Checking for Bayesian MCMC packages...
+Installing brms (Stan backend)...
+Could not install brms
+Will use simplified MCMC approach instead
+
+Dataset: N = 57 real comparisons
+
+APPROACH 2: Simplified Gibbs Sampler
+-------------------------------------------------------------
+
+Implementing custom Gibbs sampler...
+  Prior on effect: Normal(0, 0.5²)
+  Prior on tau²: Inverse-Gamma(2, 0.1)
+  MCMC: 10,000 iterations (2,000 burn-in)
+
+Running Gibbs sampler...
+  Iteration 2000 / 10000 
+  Iteration 4000 / 10000 
+  Iteration 6000 / 10000 
+  Iteration 8000 / 10000 
+  Iteration 10000 / 10000 
+
+✓ Gibbs sampling complete
+
+BAYESIAN MCMC RESULTS (Gibbs Sampler):
+=============================================================
+
+Effect estimate (log scale):
+  Posterior mean: 0.033 
+  Posterior SD: 0.333 
+  95% Credible Interval: -0.628 to 0.696 
+
+Effect estimate (RoR scale):
+  Posterior mean RoR: 1.033 
+  95% Credible Interval: 0.534 to 2.007 
+
+Heterogeneity (tau):
+  Posterior mean: 3.601 
+  95% Credible Interval: 2.036 to 8.01 
+
+Probability statements:
+  P(RoR < 1.0, any underestimation): 45.7 %
+  P(RoR < 0.90, >10% underestimation): 33.3 %
+  P(RoR < 0.85, >15% underestimation): 27.2 %
+
+Convergence diagnostics:
+  Autocorrelation at lag 1: -0.035 
+  Autocorrelation at lag 10: -0.002 
+  ✓ LOW AUTOCORRELATION - good mixing
+
+✓ Saved Bayesian MCMC results
+
+PRIOR SENSITIVITY ANALYSIS
+=============================================================
+
+Testing different priors...
+
+1. Weakly informative prior: N(0, 0.5²)
+   → Posterior mean RoR: 1.033 
+
+2. Skeptical prior: N(0, 0.2²) [assumes no bias]
+   → Posterior mean RoR: 0.926 
+
+3. Informative prior: N(log(0.9), 0.3²) [assumes some underestimation]
+   → Posterior mean RoR: 0.926 
+
+SENSITIVITY CONCLUSION:
+  Prior choice has modest impact (range: 0.926 to 1.033 )
+  Results are reasonably robust to prior specification
+
+=============================================================
+BAYESIAN MCMC ANALYSIS COMPLETE
+=============================================================

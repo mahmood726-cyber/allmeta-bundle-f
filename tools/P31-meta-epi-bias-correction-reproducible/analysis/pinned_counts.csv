@@ -1,0 +1,9 @@
+mode,block,n
+original,A,17283
+original,C,71
+original,C2,29
+fixed,A',1232
+fixed,C,71
+fixed,C2,29
+fixed,C-power,8
+fixed,C3,17

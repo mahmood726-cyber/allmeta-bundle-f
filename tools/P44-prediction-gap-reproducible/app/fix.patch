@@ -1,0 +1,113 @@
+diff --git a/manuscript_bmj.md b/manuscript_bmj.md
+index fb5974b..93df222 100644
+--- a/manuscript_bmj.md
++++ b/manuscript_bmj.md
+@@ -109,7 +109,7 @@ This finding has immediate implications for how meta-analyses are reported and i
+ 
+ ### Strengths and limitations
+ 
+-This is the first large-scale quantification of PI-CI discordance across hundreds of real meta-analyses. Our DerSimonian-Laird pooled estimates were validated against the R `metafor` package (v4.8-0) with agreement within 10^-4 across 10 randomly selected reviews. Prediction intervals were computed using t_{k-2} degrees of freedom following Riley et al. [2]; metafor uses t_{k-1} by default, producing slightly narrower PIs, particularly for small k. This methodological choice makes our false reassurance rates conservative (higher) compared to the metafor convention. Limitations include: (1) PIs assume normally distributed random effects, which may not hold; (2) for small k, PIs are very wide due to the t-distribution, potentially overstating the gap; (3) the DL estimator may underestimate tau-squared, which would underestimate the true prediction gap.
++This is the first large-scale quantification of PI-CI discordance across hundreds of real meta-analyses. Our DerSimonian-Laird pooled estimates were validated against the R `metafor` package (v4.8-0) with agreement within 10^-4 across 10 randomly selected reviews. Prediction intervals were computed using t_{k-2} degrees of freedom following Riley et al. [2]; the Cochrane Handbook (v6.5) uses t_{k-1}, which gives slightly narrower PIs, particularly for small k. (metafor's default predict() uses the normal quantile; a t_{k-1} PI requires test="t" or test="knha".) This methodological choice makes our false reassurance rates conservative (higher) compared to the metafor convention. Limitations include: (1) PIs assume normally distributed random effects, which may not hold; (2) for small k, PIs are very wide due to the t-distribution, potentially overstating the gap; (3) the DL estimator may underestimate tau-squared, which would underestimate the true prediction gap.
+ 
+ ## Conclusions
+ 
+diff --git a/src/pipeline.py b/src/pipeline.py
+index 048e96f..512062b 100644
+--- a/src/pipeline.py
++++ b/src/pipeline.py
+@@ -2,7 +2,8 @@
+ 
+ For each review, computes:
+ - DL pooled effect + 95% CI
+-- 95% Prediction interval: theta +/- t_{k-2} * sqrt(tau2 + SE2)
++- 95% Prediction interval: theta +/- t_{k-1} * sqrt(tau2 + SE2) (Cochrane Handbook v6.5;
++  pi_df_offset=2 gives the t_{k-2} interval used for the originally published numbers)
+ - Discordance: CI excludes null but PI does not
+ 
+ Usage: python -m src.pipeline
+@@ -24,8 +25,12 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
+ DEFAULT_PROJECTS_ROOT = PROJECT_ROOT.parent
+ 
+ 
+-def compute_prediction_interval(yi, sei, conf_level=0.95):
+-    """Compute DL pooled effect, CI, and prediction interval."""
++def compute_prediction_interval(yi, sei, conf_level=0.95, pi_df_offset=1):
++    """Compute DL pooled effect, CI, and prediction interval.
++
++    The PI critical value is t with k - pi_df_offset degrees of freedom: 1 (default) is the
++    Cochrane Handbook v6.5 interval; 2 reproduces the t_{k-2} interval of the first release.
++    """
+     k = len(yi)
+     if k < 3:
+         return None
+@@ -49,10 +54,11 @@ def compute_prediction_interval(yi, sei, conf_level=0.95):
+     ci_hi = theta + z_crit * se_theta
+ 
+     # 95% Prediction Interval
+-    # PI = theta +/- t_{k-2, alpha/2} * sqrt(tau2 + se_theta^2)
++    # PI = theta +/- t_{k-pi_df_offset, alpha/2} * sqrt(tau2 + se_theta^2)
+     # Accounts for both between-study variance AND estimation uncertainty
+-    if k > 2:
+-        t_crit = stats.t.ppf(1 - alpha / 2, k - 2)
++    pi_df = k - pi_df_offset
++    if pi_df >= 1:
++        t_crit = stats.t.ppf(1 - alpha / 2, pi_df)
+         pi_se = math.sqrt(tau2 + se_theta ** 2)
+         pi_lo = theta - t_crit * pi_se
+         pi_hi = theta + t_crit * pi_se
+@@ -120,7 +126,7 @@ def resolve_paths(project_root=None, projects_root=None, pairwise_dir=None, outp
+     }
+ 
+ 
+-def run_pipeline(pairwise_dir=None, output_dir=None, project_root=None, projects_root=None):
++def run_pipeline(pairwise_dir=None, output_dir=None, project_root=None, projects_root=None, pi_df_offset=1):
+     paths = resolve_paths(
+         project_root=project_root,
+         projects_root=projects_root,
+@@ -148,7 +154,7 @@ def run_pipeline(pairwise_dir=None, output_dir=None, project_root=None, projects
+     t0 = time.time()
+ 
+     for review in reviews:
+-        r = compute_prediction_interval(review.yi, review.sei)
++        r = compute_prediction_interval(review.yi, review.sei, pi_df_offset=pi_df_offset)
+         if r is None:
+             continue
+ 
+diff --git a/tests/test_pipeline.py b/tests/test_pipeline.py
+index 30afd00..a5f7a4d 100644
+--- a/tests/test_pipeline.py
++++ b/tests/test_pipeline.py
+@@ -170,6 +170,33 @@ class TestPIProperties:
+                 assert r['ci_lo'] <= r['theta'] <= r['ci_hi']
+ 
+ 
++class TestHandbookPredictionInterval:
++    """Cochrane Handbook v6.5: 95% PI = mu +/- t_(k-1, 0.975) * sqrt(tau2 + SE(mu)^2)."""
++    yi = np.array([-0.9, -0.4, -0.1, 0.2, -0.6])
++    sei = np.array([0.2, 0.25, 0.3, 0.2, 0.35])
++
++    def test_pi_uses_t_k_minus_1_by_default(self):
++        from scipy import stats
++        r = compute_prediction_interval(self.yi, self.sei)
++        half = stats.t.ppf(0.975, len(self.yi) - 1) * math.sqrt(r['tau2'] + r['se'] ** 2)
++        assert abs(r['pi_lo'] - (r['theta'] - half)) < 1e-12
++        assert abs(r['pi_hi'] - (r['theta'] + half)) < 1e-12
++
++    def test_tau2_zero_pi_strictly_wider_than_ci(self):
++        # a PI identical to the z-based CI when tau2 = 0 is the tell-tale of a z quantile
++        from scipy import stats
++        yi = np.array([-0.5, -0.5, -0.5, -0.5]); sei = np.array([0.1, 0.2, 0.1, 0.2])
++        r = compute_prediction_interval(yi, sei)
++        assert r['tau2'] == 0
++        assert abs(r['pi_ci_ratio'] - stats.t.ppf(0.975, 3) / stats.norm.ppf(0.975)) < 1e-12
++
++    def test_k_minus_2_option_reproduces_published_numbers(self):
++        from scipy import stats
++        r = compute_prediction_interval(self.yi, self.sei, pi_df_offset=2)
++        half = stats.t.ppf(0.975, len(self.yi) - 2) * math.sqrt(r['tau2'] + r['se'] ** 2)
++        assert abs(r['pi_hi'] - (r['theta'] + half)) < 1e-12
++
++
+ def test_run_pipeline_uses_repo_relative_sibling_projects(tmp_path, monkeypatch):
+     projects_root = tmp_path / 'projects'
+     project_root = projects_root / 'PredictionGap'

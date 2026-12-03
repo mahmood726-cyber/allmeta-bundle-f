@@ -1,0 +1,689 @@
+{
+ "gate": {
+  "oracle_selfchecks": {
+   "passed": 10197,
+   "total": 10197
+  },
+  "G1_original": {
+   "passed": 38188,
+   "total": 38188
+  },
+  "G2_original": {
+   "passed": 861,
+   "total": 3504
+  },
+  "G1_fixed": {
+   "passed": 38188,
+   "total": 38188
+  },
+  "G2_fixed": {
+   "passed": 3504,
+   "total": 3504
+  },
+  "G3_provenance": {
+   "passed": 14065,
+   "total": 14065
+  },
+  "stated_numbers_matching": {
+   "passed": 20,
+   "total": 21
+  },
+  "engine_61c7cc3_identical": true,
+  "planted": {
+   "P1": true,
+   "P2": true,
+   "P3": true,
+   "P4": true
+  }
+ },
+ "gate_source": "results/gate_counts.json",
+ "headlines": [
+  {
+   "key": "C501 H_primary",
+   "fraction": "117/185",
+   "pct": 63.24,
+   "wilson95": [
+    56.09,
+    69.86
+   ],
+   "n_reviews": 403,
+   "note": "REML non-estimable excluded: 0",
+   "source": "results/headlines.csv"
+  },
+  {
+   "key": "C501 H_repo",
+   "fraction": "132/189",
+   "pct": 69.84,
+   "wilson95": [
+    62.96,
+    75.94
+   ],
+   "n_reviews": 403,
+   "note": "",
+   "source": "results/headlines.csv"
+  },
+  {
+   "key": "C501 S_DL_k1",
+   "fraction": "126/189",
+   "pct": 66.67,
+   "wilson95": [
+    59.67,
+    73.0
+   ],
+   "n_reviews": 403,
+   "note": "",
+   "source": "results/headlines.csv"
+  },
+  {
+   "key": "C501 S_REML_k2",
+   "fraction": "124/185",
+   "pct": 67.03,
+   "wilson95": [
+    59.97,
+    73.39
+   ],
+   "n_reviews": 403,
+   "note": "REML non-estimable excluded: 0",
+   "source": "results/headlines.csv"
+  },
+  {
+   "key": "C501 S_HKSJ",
+   "fraction": "79/146",
+   "pct": 54.11,
+   "wilson95": [
+    46.02,
+    61.98
+   ],
+   "n_reviews": 403,
+   "note": "REML non-estimable excluded: 0",
+   "source": "results/headlines.csv"
+  },
+  {
+   "key": "C501 S_dedup",
+   "fraction": "117/185",
+   "pct": 63.24,
+   "wilson95": [
+    56.09,
+    69.86
+   ],
+   "n_reviews": 403,
+   "note": "0 duplicate copies removed",
+   "source": "results/headlines.csv"
+  },
+  {
+   "key": "C501 S_dedup_A2_keep_unsuffixed",
+   "fraction": "117/185",
+   "pct": 63.24,
+   "wilson95": [
+    56.09,
+    69.86
+   ],
+   "n_reviews": 403,
+   "note": "0 duplicate copies removed",
+   "source": "results/headlines.csv"
+  },
+  {
+   "key": "C595 H_primary",
+   "fraction": "135/213",
+   "pct": 63.38,
+   "wilson95": [
+    56.73,
+    69.56
+   ],
+   "n_reviews": 473,
+   "note": "REML non-estimable excluded: 0",
+   "source": "results/headlines.csv"
+  },
+  {
+   "key": "C595 H_repo",
+   "fraction": "156/217",
+   "pct": 71.89,
+   "wilson95": [
+    65.57,
+    77.45
+   ],
+   "n_reviews": 473,
+   "note": "",
+   "source": "results/headlines.csv"
+  },
+  {
+   "key": "C595 S_DL_k1",
+   "fraction": "147/217",
+   "pct": 67.74,
+   "wilson95": [
+    61.26,
+    73.61
+   ],
+   "n_reviews": 473,
+   "note": "",
+   "source": "results/headlines.csv"
+  },
+  {
+   "key": "C595 S_REML_k2",
+   "fraction": "145/213",
+   "pct": 68.08,
+   "wilson95": [
+    61.54,
+    73.97
+   ],
+   "n_reviews": 473,
+   "note": "REML non-estimable excluded: 0",
+   "source": "results/headlines.csv"
+  },
+  {
+   "key": "C595 S_HKSJ",
+   "fraction": "93/169",
+   "pct": 55.03,
+   "wilson95": [
+    47.5,
+    62.33
+   ],
+   "n_reviews": 473,
+   "note": "REML non-estimable excluded: 0",
+   "source": "results/headlines.csv"
+  },
+  {
+   "key": "C595 S_dedup",
+   "fraction": "135/213",
+   "pct": 63.38,
+   "wilson95": [
+    56.73,
+    69.56
+   ],
+   "n_reviews": 470,
+   "note": "3 duplicate copies removed",
+   "source": "results/headlines.csv"
+  },
+  {
+   "key": "C595 S_dedup_A2_keep_unsuffixed",
+   "fraction": "135/213",
+   "pct": 63.38,
+   "wilson95": [
+    56.73,
+    69.56
+   ],
+   "n_reviews": 470,
+   "note": "3 duplicate copies removed",
+   "source": "results/headlines.csv"
+  }
+ ],
+ "kinds": [
+  {
+   "corpus": "C501",
+   "item": "files",
+   "n": 501,
+   "source": "results/kinds.csv"
+  },
+  {
+   "corpus": "C501",
+   "item": "eligible (k>=3)",
+   "n": 403,
+   "source": "results/kinds.csv"
+  },
+  {
+   "corpus": "C501",
+   "item": "no_primary: no analysis rows",
+   "n": 0,
+   "source": "results/kinds.csv"
+  },
+  {
+   "corpus": "C501",
+   "item": "no_primary: primary analysis < 3 rows",
+   "n": 79,
+   "source": "results/kinds.csv"
+  },
+  {
+   "corpus": "C501",
+   "item": "no_primary: < 3 valid studies",
+   "n": 19,
+   "source": "results/kinds.csv"
+  },
+  {
+   "corpus": "C501",
+   "item": "of which exactly 2 valid studies (PI defined under t_(k-1), excluded by app)",
+   "n": 9,
+   "source": "results/kinds.csv"
+  },
+  {
+   "corpus": "C501",
+   "item": "load_error",
+   "n": 0,
+   "source": "results/kinds.csv"
+  },
+  {
+   "corpus": "C501",
+   "item": "duplicate review_id among eligible (extra copies)",
+   "n": 0,
+   "source": "results/kinds.csv"
+  },
+  {
+   "corpus": "C501",
+   "item": "duplicate review_id among all files (extra copies)",
+   "n": 0,
+   "source": "results/kinds.csv"
+  },
+  {
+   "corpus": "C501",
+   "item": "REML non-estimable",
+   "n": 0,
+   "source": "results/kinds.csv"
+  },
+  {
+   "corpus": "C501",
+   "item": "tau2 = 0 (DL)",
+   "n": 146,
+   "source": "results/kinds.csv"
+  },
+  {
+   "corpus": "C501",
+   "item": "tau2 = 0 (REML)",
+   "n": 120,
+   "source": "results/kinds.csv"
+  },
+  {
+   "corpus": "C501",
+   "item": "default z-based predict() PI identical to CI (REML)",
+   "n": 120,
+   "source": "results/kinds.csv"
+  },
+  {
+   "corpus": "C595",
+   "item": "files",
+   "n": 595,
+   "source": "results/kinds.csv"
+  },
+  {
+   "corpus": "C595",
+   "item": "eligible (k>=3)",
+   "n": 473,
+   "source": "results/kinds.csv"
+  },
+  {
+   "corpus": "C595",
+   "item": "no_primary: no analysis rows",
+   "n": 0,
+   "source": "results/kinds.csv"
+  },
+  {
+   "corpus": "C595",
+   "item": "no_primary: primary analysis < 3 rows",
+   "n": 98,
+   "source": "results/kinds.csv"
+  },
+  {
+   "corpus": "C595",
+   "item": "no_primary: < 3 valid studies",
+   "n": 24,
+   "source": "results/kinds.csv"
+  },
+  {
+   "corpus": "C595",
+   "item": "of which exactly 2 valid studies (PI defined under t_(k-1), excluded by app)",
+   "n": 13,
+   "source": "results/kinds.csv"
+  },
+  {
+   "corpus": "C595",
+   "item": "load_error",
+   "n": 0,
+   "source": "results/kinds.csv"
+  },
+  {
+   "corpus": "C595",
+   "item": "duplicate review_id among eligible (extra copies)",
+   "n": 3,
+   "source": "results/kinds.csv"
+  },
+  {
+   "corpus": "C595",
+   "item": "duplicate review_id among all files (extra copies)",
+   "n": 4,
+   "source": "results/kinds.csv"
+  },
+  {
+   "corpus": "C595",
+   "item": "REML non-estimable",
+   "n": 0,
+   "source": "results/kinds.csv"
+  },
+  {
+   "corpus": "C595",
+   "item": "tau2 = 0 (DL)",
+   "n": 168,
+   "source": "results/kinds.csv"
+  },
+  {
+   "corpus": "C595",
+   "item": "tau2 = 0 (REML)",
+   "n": 139,
+   "source": "results/kinds.csv"
+  },
+  {
+   "corpus": "C595",
+   "item": "default z-based predict() PI identical to CI (REML)",
+   "n": 139,
+   "source": "results/kinds.csv"
+  }
+ ],
+ "i2_bands": [
+  {
+   "corpus": "C501",
+   "variant": "H_primary",
+   "band": "[0,25)",
+   "fraction": "26/76",
+   "pct": 34.21,
+   "source": "results/i2_bands.csv"
+  },
+  {
+   "corpus": "C501",
+   "variant": "H_primary",
+   "band": "[25,50)",
+   "fraction": "24/36",
+   "pct": 66.67,
+   "source": "results/i2_bands.csv"
+  },
+  {
+   "corpus": "C501",
+   "variant": "H_primary",
+   "band": "[50,75)",
+   "fraction": "39/43",
+   "pct": 90.7,
+   "source": "results/i2_bands.csv"
+  },
+  {
+   "corpus": "C501",
+   "variant": "H_primary",
+   "band": "[75,100)",
+   "fraction": "28/30",
+   "pct": 93.33,
+   "source": "results/i2_bands.csv"
+  },
+  {
+   "corpus": "C501",
+   "variant": "H_repo",
+   "band": "[0,25)",
+   "fraction": "33/78",
+   "pct": 42.31,
+   "source": "results/i2_bands.csv"
+  },
+  {
+   "corpus": "C501",
+   "variant": "H_repo",
+   "band": "[25,50)",
+   "fraction": "29/36",
+   "pct": 80.56,
+   "source": "results/i2_bands.csv"
+  },
+  {
+   "corpus": "C501",
+   "variant": "H_repo",
+   "band": "[50,75)",
+   "fraction": "41/43",
+   "pct": 95.35,
+   "source": "results/i2_bands.csv"
+  },
+  {
+   "corpus": "C501",
+   "variant": "H_repo",
+   "band": "[75,100)",
+   "fraction": "29/32",
+   "pct": 90.62,
+   "source": "results/i2_bands.csv"
+  },
+  {
+   "corpus": "C595",
+   "variant": "H_primary",
+   "band": "[0,25)",
+   "fraction": "27/83",
+   "pct": 32.53,
+   "source": "results/i2_bands.csv"
+  },
+  {
+   "corpus": "C595",
+   "variant": "H_primary",
+   "band": "[25,50)",
+   "fraction": "29/44",
+   "pct": 65.91,
+   "source": "results/i2_bands.csv"
+  },
+  {
+   "corpus": "C595",
+   "variant": "H_primary",
+   "band": "[50,75)",
+   "fraction": "44/49",
+   "pct": 89.8,
+   "source": "results/i2_bands.csv"
+  },
+  {
+   "corpus": "C595",
+   "variant": "H_primary",
+   "band": "[75,100)",
+   "fraction": "35/37",
+   "pct": 94.59,
+   "source": "results/i2_bands.csv"
+  },
+  {
+   "corpus": "C595",
+   "variant": "H_repo",
+   "band": "[0,25)",
+   "fraction": "38/85",
+   "pct": 44.71,
+   "source": "results/i2_bands.csv"
+  },
+  {
+   "corpus": "C595",
+   "variant": "H_repo",
+   "band": "[25,50)",
+   "fraction": "36/44",
+   "pct": 81.82,
+   "source": "results/i2_bands.csv"
+  },
+  {
+   "corpus": "C595",
+   "variant": "H_repo",
+   "band": "[50,75)",
+   "fraction": "46/49",
+   "pct": 93.88,
+   "source": "results/i2_bands.csv"
+  },
+  {
+   "corpus": "C595",
+   "variant": "H_repo",
+   "band": "[75,100)",
+   "fraction": "36/39",
+   "pct": 92.31,
+   "source": "results/i2_bands.csv"
+  }
+ ],
+ "stated_numbers": [
+  {
+   "source_doc": "manuscript",
+   "corpus": "C501",
+   "claim": "Pairwise70 reviews (files)",
+   "stated": 501.0,
+   "oracle": 501.0,
+   "match": true,
+   "source": "results/claims_vs_oracle.csv"
+  },
+  {
+   "source_doc": "manuscript",
+   "corpus": "C501",
+   "claim": "eligible reviews",
+   "stated": 403.0,
+   "oracle": 403.0,
+   "match": true,
+   "source": "results/claims_vs_oracle.csv"
+  },
+  {
+   "source_doc": "manuscript",
+   "corpus": "C501",
+   "claim": "significant (CI excludes null)",
+   "stated": 189.0,
+   "oracle": 189.0,
+   "match": true,
+   "source": "results/claims_vs_oracle.csv"
+  },
+  {
+   "source_doc": "manuscript",
+   "corpus": "C501",
+   "claim": "false reassurance",
+   "stated": 132.0,
+   "oracle": 132.0,
+   "match": true,
+   "source": "results/claims_vs_oracle.csv"
+  },
+  {
+   "source_doc": "manuscript",
+   "corpus": "C501",
+   "claim": "concordant significant",
+   "stated": 57.0,
+   "oracle": 57.0,
+   "match": true,
+   "source": "results/claims_vs_oracle.csv"
+  },
+  {
+   "source_doc": "manuscript",
+   "corpus": "C501",
+   "claim": "non-significant",
+   "stated": 214.0,
+   "oracle": 214.0,
+   "match": true,
+   "source": "results/claims_vs_oracle.csv"
+  },
+  {
+   "source_doc": "manuscript",
+   "corpus": "C501",
+   "claim": "false reassurance % of significant",
+   "stated": 69.8,
+   "oracle": 69.8,
+   "match": true,
+   "source": "results/claims_vs_oracle.csv"
+  },
+  {
+   "source_doc": "manuscript",
+   "corpus": "C501",
+   "claim": "significant % of all",
+   "stated": 46.9,
+   "oracle": 46.8982630272953,
+   "match": true,
+   "source": "results/claims_vs_oracle.csv"
+  },
+  {
+   "source_doc": "manuscript",
+   "corpus": "C501",
+   "claim": "concordant significant % of all",
+   "stated": 14.1,
+   "oracle": 14.1439205955335,
+   "match": true,
+   "source": "results/claims_vs_oracle.csv"
+  },
+  {
+   "source_doc": "manuscript",
+   "corpus": "C501",
+   "claim": "concordant significant % of significant",
+   "stated": 30.2,
+   "oracle": 30.1587301587302,
+   "match": true,
+   "source": "results/claims_vs_oracle.csv"
+  },
+  {
+   "source_doc": "manuscript",
+   "corpus": "C501",
+   "claim": "mean PI/CI ratio",
+   "stated": 3.12,
+   "oracle": 3.12,
+   "match": true,
+   "source": "results/claims_vs_oracle.csv"
+  },
+  {
+   "source_doc": "manuscript",
+   "corpus": "C501",
+   "claim": "median PI/CI ratio",
+   "stated": 2.62,
+   "oracle": 2.62,
+   "match": true,
+   "source": "results/claims_vs_oracle.csv"
+  },
+  {
+   "source_doc": "manuscript",
+   "corpus": "C501",
+   "claim": "false reassurance % at I2 [0,25)",
+   "stated": 42.0,
+   "oracle": 42.31,
+   "match": true,
+   "source": "results/claims_vs_oracle.csv"
+  },
+  {
+   "source_doc": "manuscript",
+   "corpus": "C501",
+   "claim": "false reassurance % at I2 [50,75)",
+   "stated": 95.0,
+   "oracle": 95.35,
+   "match": true,
+   "source": "results/claims_vs_oracle.csv"
+  },
+  {
+   "source_doc": "figure3 title",
+   "corpus": "C501",
+   "claim": "false reassurance % at I2 [0,25) (title says 45%)",
+   "stated": 45.0,
+   "oracle": 42.31,
+   "match": false,
+   "source": "results/claims_vs_oracle.csv"
+  },
+  {
+   "source_doc": "E156 #136 body",
+   "corpus": "C595",
+   "claim": "eligible reviews",
+   "stated": 473.0,
+   "oracle": 473.0,
+   "match": true,
+   "source": "results/claims_vs_oracle.csv"
+  },
+  {
+   "source_doc": "E156 #136 body",
+   "corpus": "C595",
+   "claim": "significant",
+   "stated": 217.0,
+   "oracle": 217.0,
+   "match": true,
+   "source": "results/claims_vs_oracle.csv"
+  },
+  {
+   "source_doc": "E156 #136 body",
+   "corpus": "C595",
+   "claim": "false reassurance",
+   "stated": 156.0,
+   "oracle": 156.0,
+   "match": true,
+   "source": "results/claims_vs_oracle.csv"
+  },
+  {
+   "source_doc": "E156 #136 body",
+   "corpus": "C595",
+   "claim": "false reassurance %",
+   "stated": 71.9,
+   "oracle": 71.9,
+   "match": true,
+   "source": "results/claims_vs_oracle.csv"
+  },
+  {
+   "source_doc": "E156 #136 body",
+   "corpus": "C595",
+   "claim": "mean PI/CI ratio",
+   "stated": 3.14,
+   "oracle": 3.14,
+   "match": true,
+   "source": "results/claims_vs_oracle.csv"
+  },
+  {
+   "source_doc": "E156 #136 body",
+   "corpus": "C595",
+   "claim": "I2 > 50% (% of reviews)",
+   "stated": 30.7,
+   "oracle": 30.7,
+   "match": true,
+   "source": "results/claims_vs_oracle.csv"
+  }
+ ]
+}

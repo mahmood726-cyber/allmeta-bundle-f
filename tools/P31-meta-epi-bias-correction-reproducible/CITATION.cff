@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite this validation archive."
+title: "Meta-epidemiological bias-correction pipeline: clean re-run, independent checks and corrections"
+type: software
+authors:
+  - family-names: Ahmad
+    given-names: Mahmood
+    orcid: "https://orcid.org/0000-0001-9107-3704"
+version: 1.0.0
+license: MIT
+references:
+  - type: software
+    title: meta-epidemiology-bias-correction
+    authors:
+      - family-names: Ahmad
+        given-names: Mahmood
+    url: https://github.com/mahmood726-cyber/meta-epidemiology-bias-correction
+    notes: "isDerivedFrom; validated commit b84f90a8c74a06b73a8a021128b53e105b133dca; corrections e3c7e31 and 0ca6f4f not yet pushed or merged upstream at archive build time"
+  - type: software
+    title: allmeta
+    authors:
+      - family-names: Ahmad
+        given-names: Mahmood
+    version: "v1.10.0"
+    url: "https://github.com/mahmood726-cyber/allmeta/releases/tag/v1.10.0"
+    notes: "isPartOf series; allmeta release v1.10.0; DOI 10.5281/zenodo.24515927; allmeta main at 31e48df21ba12b1d69618417387714e5d897811b during this work"

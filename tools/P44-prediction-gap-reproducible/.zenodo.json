@@ -1,0 +1,9 @@
+{
+  "title": "The prediction gap in significant Cochrane meta-analyses: validation archive (prediction-gap-reproducible)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Pre-registered validation of the prediction-gap engine (DerSimonian-Laird pooling, Wald confidence interval, prediction interval, CI/PI concordance class) against R metafor 5.2.1, with the false-reassurance proportion recomputed on the Pairwise70 corpus under the Cochrane Handbook v6.5 prediction interval (t with k-1 degrees of freedom, REML) and under the source repository's formula (t with k-2, DerSimonian-Laird). The corpus is fetched by script and verified by sha256; it is not redistributed. Validated source: <PREDICTION_GAP_RELEASE> (<PREDICTION_GAP_RELEASE_DOI>).",
+  "creators": [{"name": "Ahmad, Mahmood"}],
+  "related_identifiers": [{"identifier": "<PREDICTION_GAP_RELEASE_DOI>", "relation": "isSupplementTo", "scheme": "doi"}]
+}

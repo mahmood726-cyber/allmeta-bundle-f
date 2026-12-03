@@ -1,0 +1,50 @@
+--- a/metaaudit/loader.py
++++ b/metaaudit/loader.py
+@@ -55,6 +55,7 @@
+     review_title: Optional[str] = None
+     outcome: Optional[str] = None
+     comparison: Optional[str] = None
++    analysis_group: Optional[str] = None  # PREREG A4 (P48_UNIT=B)
+ 
+     @property
+     def k(self) -> int:
+@@ -62,6 +63,8 @@
+ 
+     @property
+     def ma_id(self) -> str:
++        if self.analysis_group is not None:  # PREREG A4 (P48_UNIT=B): comparison x analysis
++            return f"{self.review_id}__G{self.analysis_group}.A{self.analysis_number}"
+         return f"{self.review_id}__A{self.analysis_number}"
+ 
+ 
+@@ -95,6 +98,30 @@
+         ))
+         return groups
+ 
++    # PREREG A4 (post hoc): with P48_UNIT=B one meta-analysis = one (Analysis.group, Analysis.number) pair, i.e.
++    # Cochrane comparison x analysis. Rows keep file order within each unit. Rows with a missing Analysis.number are
++    # dropped as before; a missing Analysis.group column or value is an error (fail closed). Unset or P48_UNIT=A
++    # keeps the source behaviour (one meta-analysis = one Analysis.number).
++    if os.environ.get("P48_UNIT", "A") == "B":
++        if "Analysis.group" not in df.columns:
++            raise ValueError(f"{review_id}: no Analysis.group column")
++        d = df[df["Analysis.number"].notna()]
++        if d["Analysis.group"].isna().any():
++            raise ValueError(f"{review_id}: missing Analysis.group")
++        for (grp, ana_num), sub_df in d.groupby(["Analysis.group", "Analysis.number"], sort=True):
++            sub_df = sub_df.reset_index(drop=True)
++            dtype = detect_data_type(sub_df)
++            outcome = sub_df["Outcome"].iloc[0] if "Outcome" in sub_df.columns else None  # sentinel:skip-line P1-empty-dataframe-access
++            comparison = sub_df["Comparison"].iloc[0] if "Comparison" in sub_df.columns else None  # sentinel:skip-line P1-empty-dataframe-access
++            g = float(grp)
++            gtxt = str(int(g)) if g.is_integer() else repr(g)
++            groups.append(AnalysisGroup(
++                df=sub_df, analysis_number=int(ana_num), data_type=dtype,
++                review_id=review_id, review_doi=review_doi,
++                review_title=review_title, outcome=outcome,
++                comparison=comparison, analysis_group=gtxt,
++            ))
++        return sorted(groups, key=lambda g: (float(g.analysis_group), g.analysis_number))
+     for ana_num, sub_df in df.groupby("Analysis.number"):
+         sub_df = sub_df.reset_index(drop=True)
+         dtype = detect_data_type(sub_df)

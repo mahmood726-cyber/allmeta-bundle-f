@@ -1,0 +1,26 @@
+{
+  "title": "Meta-epidemiological bias-correction pipeline: clean re-run, independent checks and corrections",
+  "creators": [
+    {
+      "name": "Ahmad, Mahmood",
+      "orcid": "0000-0001-9107-3704"
+    }
+  ],
+  "version": "1.0.0",
+  "license": "MIT",
+  "upload_type": "software",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/mahmood726-cyber/meta-epidemiology-bias-correction",
+      "relation": "isDerivedFrom",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/mahmood726-cyber/allmeta/releases/tag/v1.10.0",
+      "relation": "isPartOf",
+      "scheme": "url"
+    }
+  ],
+  "description": "Clean re-run of the R pipeline meta-epidemiology-bias-correction (commit b84f90a8c74a06b73a8a021128b53e105b133dca) with R 4.6.0 and metafor 5.2-1 on its committed 57-comparison corpus: original pipeline 17383/17383 checks pass (committed values vs re-run, independent oracle, tight-REML metafor); 89 of 102 stated numbers reproduced, 11 not, 2 without source. Four defects (selection-model printing crash, Gibbs tau2 conditional, power formula, method labels) fixed after failing tests (commits e3c7e31, 0ca6f4f); corrected pipeline 1357/1357 checks pass. Corpus provenance cannot be verified; software-validation use only. allmeta release v1.10.0: https://github.com/mahmood726-cyber/allmeta/releases/tag/v1.10.0; DOI 10.5281/zenodo.24515927."
+}

@@ -1,0 +1,4 @@
+"check","n","failed","max_relerr"
+"S1 metafor EE vs closed form (1e-12)",190989,0,1.63236495125378e-15
+"S2 escalc vs closed form yi/vi (1e-12)",543570,0,4.37948288745105e-14
+"S3 metafor refusal consistent with inputs",603,0,NA

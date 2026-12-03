@@ -1,0 +1,887 @@
+{
+  "note": "Unit B (PREREG A4, post hoc): every number for the unit-B paper with its source file. Written from the 17 Nov 2026 unit-B scratch run (results and the four scratch analyses) at AY-1; checked by R/validate.R with P48_UNIT=B. Unit-A values stay in expected/paper_values.json.",
+  "values": [
+    {
+      "id": "G1_original",
+      "expr": "gate_counts$G1_original",
+      "value": "1360060/1362432",
+      "source": "results_unitB/gate_counts.json"
+    },
+    {
+      "id": "G1_original_A3",
+      "expr": "gate_counts$G1_original_A3",
+      "value": "1360084/1362432",
+      "source": "results_unitB/gate_counts.json"
+    },
+    {
+      "id": "G1_fixed",
+      "expr": "gate_counts$G1_fixed",
+      "value": "1362408/1362432",
+      "source": "results_unitB/gate_counts.json"
+    },
+    {
+      "id": "G1_fixed_A3",
+      "expr": "gate_counts$G1_fixed_A3",
+      "value": "1362432/1362432",
+      "source": "results_unitB/gate_counts.json"
+    },
+    {
+      "id": "G1_fixed_eps",
+      "expr": "gate_counts$G1_fixed_eps",
+      "value": "1360372/1362432",
+      "source": "results_unitB/gate_counts.json"
+    },
+    {
+      "id": "G1_fixed_eps_A3",
+      "expr": "gate_counts$G1_fixed_eps_A3",
+      "value": "1360396/1362432",
+      "source": "results_unitB/gate_counts.json"
+    },
+    {
+      "id": "planted",
+      "expr": "gate_counts$planted",
+      "value": "4/4 rejected",
+      "source": "results_unitB/gate_counts.json"
+    },
+    {
+      "id": "selfchecks",
+      "expr": "gate_counts$selfchecks",
+      "value": "735162/735162",
+      "source": "results_unitB/gate_counts.json"
+    },
+    {
+      "id": "round_R_vs_app_n",
+      "expr": "gate_counts$oracle_meta$round_R_vs_app_n",
+      "value": 1235080,
+      "source": "results_unitB/oracle-selfchecks-meta.json"
+    },
+    {
+      "id": "round_R_vs_app_differ",
+      "expr": "gate_counts$oracle_meta$round_R_vs_app_differ",
+      "value": 1577,
+      "source": "results_unitB/oracle-selfchecks-meta.json"
+    },
+    {
+      "id": "rows_with_missing_analysis_number",
+      "expr": "gate_counts$oracle_meta$rows_with_missing_analysis_number",
+      "value": 0,
+      "source": "results_unitB/oracle-selfchecks-meta.json"
+    },
+    {
+      "id": "oracle_rows",
+      "expr": "gate_counts$oracle_meta$oracle_rows",
+      "value": 170304,
+      "source": "results_unitB/oracle-selfchecks-meta.json"
+    },
+    {
+      "id": "oracle_MAs",
+      "expr": "gate_counts$oracle_meta$oracle_MAs",
+      "value": 21288,
+      "source": "results_unitB/oracle-selfchecks-meta.json"
+    },
+    {
+      "id": "files",
+      "expr": "gate_counts$oracle_meta$files",
+      "value": 595,
+      "source": "results_unitB/oracle-selfchecks-meta.json"
+    },
+    {
+      "id": "app_original.MAs",
+      "expr": "headlines$app_original[headlines$quantity==\"MAs\"]",
+      "value": 21288,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_original.reviews",
+      "expr": "headlines$app_original[headlines$quantity==\"reviews\"]",
+      "value": 595,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_original.rows",
+      "expr": "headlines$app_original[headlines$quantity==\"rows\"]",
+      "value": 170304,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_original.focus_rows",
+      "expr": "headlines$app_original[headlines$quantity==\"focus_rows\"]",
+      "value": 21288,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_original.fixed_failures",
+      "expr": "headlines$app_original[headlines$quantity==\"fixed_failures\"]",
+      "value": 1338,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_original.adaptive_failures",
+      "expr": "headlines$app_original[headlines$quantity==\"adaptive_failures\"]",
+      "value": 1338,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_original.fixed_pct",
+      "expr": "headlines$app_original[headlines$quantity==\"fixed_pct\"]",
+      "value": 6.3,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_original.adaptive_pct",
+      "expr": "headlines$app_original[headlines$quantity==\"adaptive_pct\"]",
+      "value": 6.3,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_original.n_binary",
+      "expr": "headlines$app_original[headlines$quantity==\"n_binary\"]",
+      "value": 18550,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_original.fixed_failures_binary",
+      "expr": "headlines$app_original[headlines$quantity==\"fixed_failures_binary\"]",
+      "value": 890,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_original.fixed_pct_binary",
+      "expr": "headlines$app_original[headlines$quantity==\"fixed_pct_binary\"]",
+      "value": 4.8,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_original.n_continuous",
+      "expr": "headlines$app_original[headlines$quantity==\"n_continuous\"]",
+      "value": 2373,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_original.fixed_failures_continuous",
+      "expr": "headlines$app_original[headlines$quantity==\"fixed_failures_continuous\"]",
+      "value": 384,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_original.fixed_pct_continuous",
+      "expr": "headlines$app_original[headlines$quantity==\"fixed_pct_continuous\"]",
+      "value": 16.2,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_original.n_giv",
+      "expr": "headlines$app_original[headlines$quantity==\"n_giv\"]",
+      "value": 365,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_original.fixed_failures_giv",
+      "expr": "headlines$app_original[headlines$quantity==\"fixed_failures_giv\"]",
+      "value": 64,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_original.fixed_pct_giv",
+      "expr": "headlines$app_original[headlines$quantity==\"fixed_pct_giv\"]",
+      "value": 17.5,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_original.undefined_focus",
+      "expr": "headlines$app_original[headlines$quantity==\"undefined_focus\"]",
+      "value": 10,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_original.fail_by_threshold_only",
+      "expr": "headlines$app_original[headlines$quantity==\"fail_by_threshold_only\"]",
+      "value": 1328,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_original.exact_threshold_ties",
+      "expr": "headlines$app_original[headlines$quantity==\"exact_threshold_ties\"]",
+      "value": 0,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_original.near_threshold_all_rows",
+      "expr": "headlines$app_original[headlines$quantity==\"near_threshold_all_rows\"]",
+      "value": 149,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "oracle.MAs",
+      "expr": "headlines$oracle[headlines$quantity==\"MAs\"]",
+      "value": 21288,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "oracle.reviews",
+      "expr": "headlines$oracle[headlines$quantity==\"reviews\"]",
+      "value": 595,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "oracle.rows",
+      "expr": "headlines$oracle[headlines$quantity==\"rows\"]",
+      "value": 170304,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "oracle.focus_rows",
+      "expr": "headlines$oracle[headlines$quantity==\"focus_rows\"]",
+      "value": 21288,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "oracle.fixed_failures",
+      "expr": "headlines$oracle[headlines$quantity==\"fixed_failures\"]",
+      "value": 1360,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "oracle.adaptive_failures",
+      "expr": "headlines$oracle[headlines$quantity==\"adaptive_failures\"]",
+      "value": 1360,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "oracle.fixed_pct",
+      "expr": "headlines$oracle[headlines$quantity==\"fixed_pct\"]",
+      "value": 6.4,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "oracle.adaptive_pct",
+      "expr": "headlines$oracle[headlines$quantity==\"adaptive_pct\"]",
+      "value": 6.4,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "oracle.n_binary",
+      "expr": "headlines$oracle[headlines$quantity==\"n_binary\"]",
+      "value": 18550,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "oracle.fixed_failures_binary",
+      "expr": "headlines$oracle[headlines$quantity==\"fixed_failures_binary\"]",
+      "value": 888,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "oracle.fixed_pct_binary",
+      "expr": "headlines$oracle[headlines$quantity==\"fixed_pct_binary\"]",
+      "value": 4.8,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "oracle.n_continuous",
+      "expr": "headlines$oracle[headlines$quantity==\"n_continuous\"]",
+      "value": 2373,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "oracle.fixed_failures_continuous",
+      "expr": "headlines$oracle[headlines$quantity==\"fixed_failures_continuous\"]",
+      "value": 398,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "oracle.fixed_pct_continuous",
+      "expr": "headlines$oracle[headlines$quantity==\"fixed_pct_continuous\"]",
+      "value": 16.8,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "oracle.n_giv",
+      "expr": "headlines$oracle[headlines$quantity==\"n_giv\"]",
+      "value": 365,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "oracle.fixed_failures_giv",
+      "expr": "headlines$oracle[headlines$quantity==\"fixed_failures_giv\"]",
+      "value": 74,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "oracle.fixed_pct_giv",
+      "expr": "headlines$oracle[headlines$quantity==\"fixed_pct_giv\"]",
+      "value": 20.3,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "oracle.undefined_focus",
+      "expr": "headlines$oracle[headlines$quantity==\"undefined_focus\"]",
+      "value": 31,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "oracle.fail_by_threshold_only",
+      "expr": "headlines$oracle[headlines$quantity==\"fail_by_threshold_only\"]",
+      "value": 1329,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "oracle.exact_threshold_ties",
+      "expr": "headlines$oracle[headlines$quantity==\"exact_threshold_ties\"]",
+      "value": 0,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "oracle.near_threshold_all_rows",
+      "expr": "headlines$oracle[headlines$quantity==\"near_threshold_all_rows\"]",
+      "value": 142,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "oracle.oracle_fixed_pct_wilson_lo",
+      "expr": "headlines$oracle[headlines$quantity==\"oracle_fixed_pct_wilson_lo\"]",
+      "value": 6.07,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "oracle.oracle_fixed_pct_wilson_hi",
+      "expr": "headlines$oracle[headlines$quantity==\"oracle_fixed_pct_wilson_hi\"]",
+      "value": 6.73,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed.MAs",
+      "expr": "headlines$app_fixed[headlines$quantity==\"MAs\"]",
+      "value": 21288,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed.reviews",
+      "expr": "headlines$app_fixed[headlines$quantity==\"reviews\"]",
+      "value": 595,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed.rows",
+      "expr": "headlines$app_fixed[headlines$quantity==\"rows\"]",
+      "value": 170304,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed.focus_rows",
+      "expr": "headlines$app_fixed[headlines$quantity==\"focus_rows\"]",
+      "value": 21288,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed.fixed_failures",
+      "expr": "headlines$app_fixed[headlines$quantity==\"fixed_failures\"]",
+      "value": 1360,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed.adaptive_failures",
+      "expr": "headlines$app_fixed[headlines$quantity==\"adaptive_failures\"]",
+      "value": 1360,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed.fixed_pct",
+      "expr": "headlines$app_fixed[headlines$quantity==\"fixed_pct\"]",
+      "value": 6.4,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed.adaptive_pct",
+      "expr": "headlines$app_fixed[headlines$quantity==\"adaptive_pct\"]",
+      "value": 6.4,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed.n_binary",
+      "expr": "headlines$app_fixed[headlines$quantity==\"n_binary\"]",
+      "value": 18550,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed.fixed_failures_binary",
+      "expr": "headlines$app_fixed[headlines$quantity==\"fixed_failures_binary\"]",
+      "value": 888,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed.fixed_pct_binary",
+      "expr": "headlines$app_fixed[headlines$quantity==\"fixed_pct_binary\"]",
+      "value": 4.8,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed.n_continuous",
+      "expr": "headlines$app_fixed[headlines$quantity==\"n_continuous\"]",
+      "value": 2373,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed.fixed_failures_continuous",
+      "expr": "headlines$app_fixed[headlines$quantity==\"fixed_failures_continuous\"]",
+      "value": 398,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed.fixed_pct_continuous",
+      "expr": "headlines$app_fixed[headlines$quantity==\"fixed_pct_continuous\"]",
+      "value": 16.8,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed.n_giv",
+      "expr": "headlines$app_fixed[headlines$quantity==\"n_giv\"]",
+      "value": 365,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed.fixed_failures_giv",
+      "expr": "headlines$app_fixed[headlines$quantity==\"fixed_failures_giv\"]",
+      "value": 74,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed.fixed_pct_giv",
+      "expr": "headlines$app_fixed[headlines$quantity==\"fixed_pct_giv\"]",
+      "value": 20.3,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed.undefined_focus",
+      "expr": "headlines$app_fixed[headlines$quantity==\"undefined_focus\"]",
+      "value": 31,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed.fail_by_threshold_only",
+      "expr": "headlines$app_fixed[headlines$quantity==\"fail_by_threshold_only\"]",
+      "value": 1329,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed.exact_threshold_ties",
+      "expr": "headlines$app_fixed[headlines$quantity==\"exact_threshold_ties\"]",
+      "value": 0,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed.near_threshold_all_rows",
+      "expr": "headlines$app_fixed[headlines$quantity==\"near_threshold_all_rows\"]",
+      "value": 142,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed_eps.MAs",
+      "expr": "headlines$app_fixed_eps[headlines$quantity==\"MAs\"]",
+      "value": 21288,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed_eps.reviews",
+      "expr": "headlines$app_fixed_eps[headlines$quantity==\"reviews\"]",
+      "value": 595,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed_eps.rows",
+      "expr": "headlines$app_fixed_eps[headlines$quantity==\"rows\"]",
+      "value": 170304,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed_eps.focus_rows",
+      "expr": "headlines$app_fixed_eps[headlines$quantity==\"focus_rows\"]",
+      "value": 21288,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed_eps.fixed_failures",
+      "expr": "headlines$app_fixed_eps[headlines$quantity==\"fixed_failures\"]",
+      "value": 1331,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed_eps.adaptive_failures",
+      "expr": "headlines$app_fixed_eps[headlines$quantity==\"adaptive_failures\"]",
+      "value": 1331,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed_eps.fixed_pct",
+      "expr": "headlines$app_fixed_eps[headlines$quantity==\"fixed_pct\"]",
+      "value": 6.3,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed_eps.adaptive_pct",
+      "expr": "headlines$app_fixed_eps[headlines$quantity==\"adaptive_pct\"]",
+      "value": 6.3,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed_eps.n_binary",
+      "expr": "headlines$app_fixed_eps[headlines$quantity==\"n_binary\"]",
+      "value": 18550,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed_eps.fixed_failures_binary",
+      "expr": "headlines$app_fixed_eps[headlines$quantity==\"fixed_failures_binary\"]",
+      "value": 888,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed_eps.fixed_pct_binary",
+      "expr": "headlines$app_fixed_eps[headlines$quantity==\"fixed_pct_binary\"]",
+      "value": 4.8,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed_eps.n_continuous",
+      "expr": "headlines$app_fixed_eps[headlines$quantity==\"n_continuous\"]",
+      "value": 2373,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed_eps.fixed_failures_continuous",
+      "expr": "headlines$app_fixed_eps[headlines$quantity==\"fixed_failures_continuous\"]",
+      "value": 379,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed_eps.fixed_pct_continuous",
+      "expr": "headlines$app_fixed_eps[headlines$quantity==\"fixed_pct_continuous\"]",
+      "value": 16,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed_eps.n_giv",
+      "expr": "headlines$app_fixed_eps[headlines$quantity==\"n_giv\"]",
+      "value": 365,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed_eps.fixed_failures_giv",
+      "expr": "headlines$app_fixed_eps[headlines$quantity==\"fixed_failures_giv\"]",
+      "value": 64,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed_eps.fixed_pct_giv",
+      "expr": "headlines$app_fixed_eps[headlines$quantity==\"fixed_pct_giv\"]",
+      "value": 17.5,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed_eps.undefined_focus",
+      "expr": "headlines$app_fixed_eps[headlines$quantity==\"undefined_focus\"]",
+      "value": 1,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed_eps.fail_by_threshold_only",
+      "expr": "headlines$app_fixed_eps[headlines$quantity==\"fail_by_threshold_only\"]",
+      "value": 1330,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed_eps.exact_threshold_ties",
+      "expr": "headlines$app_fixed_eps[headlines$quantity==\"exact_threshold_ties\"]",
+      "value": 0,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "app_fixed_eps.near_threshold_all_rows",
+      "expr": "headlines$app_fixed_eps[headlines$quantity==\"near_threshold_all_rows\"]",
+      "value": 149,
+      "source": "results_unitB/headlines.csv"
+    },
+    {
+      "id": "d2.all (analysis scale).n",
+      "expr": "d2$n[d2$stratum==\"all (analysis scale)\"]",
+      "value": 21257,
+      "source": "results_unitB/d2_display_agreement.csv"
+    },
+    {
+      "id": "d2.all (analysis scale).disagree",
+      "expr": "d2$disagree[d2$stratum==\"all (analysis scale)\"]",
+      "value": 2960,
+      "source": "results_unitB/d2_display_agreement.csv"
+    },
+    {
+      "id": "d2.all (analysis scale).pct",
+      "expr": "d2$pct[d2$stratum==\"all (analysis scale)\"]",
+      "value": 13.92,
+      "source": "results_unitB/d2_display_agreement.csv"
+    },
+    {
+      "id": "d2.all (analysis scale).lo",
+      "expr": "d2$lo[d2$stratum==\"all (analysis scale)\"]",
+      "value": 13.47,
+      "source": "results_unitB/d2_display_agreement.csv"
+    },
+    {
+      "id": "d2.all (analysis scale).hi",
+      "expr": "d2$hi[d2$stratum==\"all (analysis scale)\"]",
+      "value": 14.4,
+      "source": "results_unitB/d2_display_agreement.csv"
+    },
+    {
+      "id": "d2.binary (log OR scale).n",
+      "expr": "d2$n[d2$stratum==\"binary (log OR scale)\"]",
+      "value": 18549,
+      "source": "results_unitB/d2_display_agreement.csv"
+    },
+    {
+      "id": "d2.binary (log OR scale).disagree",
+      "expr": "d2$disagree[d2$stratum==\"binary (log OR scale)\"]",
+      "value": 2437,
+      "source": "results_unitB/d2_display_agreement.csv"
+    },
+    {
+      "id": "d2.binary (log OR scale).pct",
+      "expr": "d2$pct[d2$stratum==\"binary (log OR scale)\"]",
+      "value": 13.14,
+      "source": "results_unitB/d2_display_agreement.csv"
+    },
+    {
+      "id": "d2.binary (log OR scale).lo",
+      "expr": "d2$lo[d2$stratum==\"binary (log OR scale)\"]",
+      "value": 12.66,
+      "source": "results_unitB/d2_display_agreement.csv"
+    },
+    {
+      "id": "d2.binary (log OR scale).hi",
+      "expr": "d2$hi[d2$stratum==\"binary (log OR scale)\"]",
+      "value": 13.63,
+      "source": "results_unitB/d2_display_agreement.csv"
+    },
+    {
+      "id": "d2.binary (OR scale).n",
+      "expr": "d2$n[d2$stratum==\"binary (OR scale)\"]",
+      "value": 18549,
+      "source": "results_unitB/d2_display_agreement.csv"
+    },
+    {
+      "id": "d2.binary (OR scale).disagree",
+      "expr": "d2$disagree[d2$stratum==\"binary (OR scale)\"]",
+      "value": 4048,
+      "source": "results_unitB/d2_display_agreement.csv"
+    },
+    {
+      "id": "d2.binary (OR scale).pct",
+      "expr": "d2$pct[d2$stratum==\"binary (OR scale)\"]",
+      "value": 21.82,
+      "source": "results_unitB/d2_display_agreement.csv"
+    },
+    {
+      "id": "d2.binary (OR scale).lo",
+      "expr": "d2$lo[d2$stratum==\"binary (OR scale)\"]",
+      "value": 21.23,
+      "source": "results_unitB/d2_display_agreement.csv"
+    },
+    {
+      "id": "d2.binary (OR scale).hi",
+      "expr": "d2$hi[d2$stratum==\"binary (OR scale)\"]",
+      "value": 22.42,
+      "source": "results_unitB/d2_display_agreement.csv"
+    },
+    {
+      "id": "d2.continuous (MD).n",
+      "expr": "d2$n[d2$stratum==\"continuous (MD)\"]",
+      "value": 2354,
+      "source": "results_unitB/d2_display_agreement.csv"
+    },
+    {
+      "id": "d2.continuous (MD).disagree",
+      "expr": "d2$disagree[d2$stratum==\"continuous (MD)\"]",
+      "value": 444,
+      "source": "results_unitB/d2_display_agreement.csv"
+    },
+    {
+      "id": "d2.continuous (MD).pct",
+      "expr": "d2$pct[d2$stratum==\"continuous (MD)\"]",
+      "value": 18.86,
+      "source": "results_unitB/d2_display_agreement.csv"
+    },
+    {
+      "id": "d2.continuous (MD).lo",
+      "expr": "d2$lo[d2$stratum==\"continuous (MD)\"]",
+      "value": 17.33,
+      "source": "results_unitB/d2_display_agreement.csv"
+    },
+    {
+      "id": "d2.continuous (MD).hi",
+      "expr": "d2$hi[d2$stratum==\"continuous (MD)\"]",
+      "value": 20.49,
+      "source": "results_unitB/d2_display_agreement.csv"
+    },
+    {
+      "id": "d2.giv.n",
+      "expr": "d2$n[d2$stratum==\"giv\"]",
+      "value": 354,
+      "source": "results_unitB/d2_display_agreement.csv"
+    },
+    {
+      "id": "d2.giv.disagree",
+      "expr": "d2$disagree[d2$stratum==\"giv\"]",
+      "value": 79,
+      "source": "results_unitB/d2_display_agreement.csv"
+    },
+    {
+      "id": "d2.giv.pct",
+      "expr": "d2$pct[d2$stratum==\"giv\"]",
+      "value": 22.32,
+      "source": "results_unitB/d2_display_agreement.csv"
+    },
+    {
+      "id": "d2.giv.lo",
+      "expr": "d2$lo[d2$stratum==\"giv\"]",
+      "value": 18.29,
+      "source": "results_unitB/d2_display_agreement.csv"
+    },
+    {
+      "id": "d2.giv.hi",
+      "expr": "d2$hi[d2$stratum==\"giv\"]",
+      "value": 26.94,
+      "source": "results_unitB/d2_display_agreement.csv"
+    },
+    {
+      "id": "xt.focus app fail & oracle not",
+      "expr": "xt$n[xt$item==\"focus app fail & oracle not\"]",
+      "value": 7,
+      "source": "results_unitB/focus_crosstab_original_vs_oracle.csv"
+    },
+    {
+      "id": "xt.focus oracle fail & app not",
+      "expr": "xt$n[xt$item==\"focus oracle fail & app not\"]",
+      "value": 29,
+      "source": "results_unitB/focus_crosstab_original_vs_oracle.csv"
+    },
+    {
+      "id": "xt.focus app NaN & oracle defined",
+      "expr": "xt$n[xt$item==\"focus app NaN & oracle defined\"]",
+      "value": 9,
+      "source": "results_unitB/focus_crosstab_original_vs_oracle.csv"
+    },
+    {
+      "id": "xt.focus both defined & truth differs",
+      "expr": "xt$n[xt$item==\"focus both defined & truth differs\"]",
+      "value": 0,
+      "source": "results_unitB/focus_crosstab_original_vs_oracle.csv"
+    },
+    {
+      "id": "a4_ngrp.files",
+      "expr": "a4_ngrp$files",
+      "value": 595,
+      "source": "results_unitB/a4_ngrp.csv"
+    },
+    {
+      "id": "a4_ngrp.groups_unitA",
+      "expr": "a4_ngrp$groups_unitA",
+      "value": 7545,
+      "source": "results_unitB/a4_ngrp.csv"
+    },
+    {
+      "id": "a4_ngrp.merged",
+      "expr": "a4_ngrp$merged_gt1_comparison",
+      "value": 3844,
+      "source": "results_unitB/a4_ngrp.csv"
+    },
+    {
+      "id": "a4_ngrp.single",
+      "expr": "a4_ngrp$single_comparison",
+      "value": 3701,
+      "source": "results_unitB/a4_ngrp.csv"
+    },
+    {
+      "id": "a4_ngrp.units_unitB",
+      "expr": "a4_ngrp$units_unitB",
+      "value": 21288,
+      "source": "results_unitB/a4_ngrp.csv"
+    },
+    {
+      "id": "a4_control.oracle.csv.identical",
+      "expr": "a4_control$identical[a4_control$file==\"oracle.csv\"]",
+      "value": 29608,
+      "source": "results_unitB/a4_control.csv"
+    },
+    {
+      "id": "a4_control.oracle.csv.differ",
+      "expr": "a4_control$differ[a4_control$file==\"oracle.csv\"]",
+      "value": 0,
+      "source": "results_unitB/a4_control.csv"
+    },
+    {
+      "id": "a4_control.atlas-original.csv.identical",
+      "expr": "a4_control$identical[a4_control$file==\"atlas-original.csv\"]",
+      "value": 29608,
+      "source": "results_unitB/a4_control.csv"
+    },
+    {
+      "id": "a4_control.atlas-original.csv.differ",
+      "expr": "a4_control$differ[a4_control$file==\"atlas-original.csv\"]",
+      "value": 0,
+      "source": "results_unitB/a4_control.csv"
+    },
+    {
+      "id": "a4_control.atlas-fixed.csv.identical",
+      "expr": "a4_control$identical[a4_control$file==\"atlas-fixed.csv\"]",
+      "value": 29608,
+      "source": "results_unitB/a4_control.csv"
+    },
+    {
+      "id": "a4_control.atlas-fixed.csv.differ",
+      "expr": "a4_control$differ[a4_control$file==\"atlas-fixed.csv\"]",
+      "value": 0,
+      "source": "results_unitB/a4_control.csv"
+    },
+    {
+      "id": "a4_control.atlas-fixed_eps.csv.identical",
+      "expr": "a4_control$identical[a4_control$file==\"atlas-fixed_eps.csv\"]",
+      "value": 29608,
+      "source": "results_unitB/a4_control.csv"
+    },
+    {
+      "id": "a4_control.atlas-fixed_eps.csv.differ",
+      "expr": "a4_control$differ[a4_control$file==\"atlas-fixed_eps.csv\"]",
+      "value": 0,
+      "source": "results_unitB/a4_control.csv"
+    },
+    {
+      "id": "a4_undefined_original.n",
+      "expr": "nrow(a4_undefined_original)",
+      "value": 10,
+      "source": "results_unitB/a4_undefined_original.csv"
+    },
+    {
+      "id": "a4_undefined_original.size_le0",
+      "expr": "sum(a4_undefined_original$rows_size_le0 > 0)",
+      "value": 8,
+      "source": "results_unitB/a4_undefined_original.csv"
+    },
+    {
+      "id": "a4_undefined_original.events_gt_size",
+      "expr": "sum(a4_undefined_original$rows_events_gt_size > 0)",
+      "value": 2,
+      "source": "results_unitB/a4_undefined_original.csv"
+    },
+    {
+      "id": "a4_371.undefined_unitA",
+      "expr": "a4_371$undefined_unitA",
+      "value": 371,
+      "source": "results_unitB/a4_371.csv"
+    },
+    {
+      "id": "a4_371.in_merged_groups",
+      "expr": "a4_371$in_merged_groups",
+      "value": 370,
+      "source": "results_unitB/a4_371.csv"
+    }
+  ]
+}

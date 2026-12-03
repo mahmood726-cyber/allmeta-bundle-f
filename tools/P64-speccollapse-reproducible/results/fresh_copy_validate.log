@@ -1,0 +1,58 @@
+validate.R  archive commit: d03cb164978a4812ffdacb7143290bdbc3af2e60 
+R 4.6.0 | metafor 5.2.1 | metadat 1.6.0 | jsonlite 2.0.0 
+  [R/build_corpus.R] corpus: 23 datasets; mc_a 10000 reps x 36 subsets; mc_b 9 x 2000
+  [R/oracle.R] oracle: 203 items; self-checks 23212/23212 pass; metafor-failure fallbacks 9
+oracle self-checks: 23212/23212
+  recapture identical: captured/allmeta_original.json 
+  recapture identical: captured/atlas_original.json 
+  recapture identical: captured/python_original.json 
+  recapture identical: captured/allmeta_fixed.json 
+  recapture identical: captured/atlas_fixed.json 
+  recapture identical: captured/python_fixed.json 
+GATE original allmeta  30381/31262  (corpus 3520/3542, MC-sub 26861/27720)
+     amended A4 (post hoc) 30381/31262
+GATE original atlas    16471/30950  (corpus 1776/3230, MC-sub 14695/27720)
+     amended A4 (post hoc) 16354/30796
+GATE original python   20684/30950  (corpus 2160/3230, MC-sub 18524/27720)
+     amended A4 (post hoc) 20558/30796
+GATE fixed    allmeta  31262/31262  (corpus 3542/3542, MC-sub 27720/27720)
+     amended A4 (post hoc) 31262/31262
+GATE fixed    atlas    30920/30950  (corpus 3230/3230, MC-sub 27690/27720)
+     amended A4 (post hoc) 30796/30796
+GATE fixed    python   30920/30950  (corpus 3230/3230, MC-sub 27690/27720)
+     amended A4 (post hoc) 30796/30796
+MC-A original allmeta A1_naive         mc=0.2601 exact=0.2561 mcse=0.0044 PASS
+MC-A original allmeta A1_wl            mc=0.9787 exact=0.9763 mcse=0.0015 PASS
+MC-A original allmeta A2_naive         mc=0.2829 exact=0.2800 mcse=0.0045 PASS
+MC-A original allmeta A2_wl>=0.95-3SE  mc=0.9935 exact=  -    mcse=0.0008 PASS
+MC-A original atlas   A1_naive         mc=0.2601 exact=0.2561 mcse=0.0044 PASS
+MC-A original atlas   A1_wl            mc=0.9787 exact=0.9763 mcse=0.0015 PASS
+MC-A original atlas   A2_naive         mc=0.2829 exact=0.2800 mcse=0.0045 PASS
+MC-A original atlas   A2_wl>=0.95-3SE  mc=0.9935 exact=  -    mcse=0.0008 PASS
+MC-A original python  A1_naive         mc=0.2601 exact=0.2561 mcse=0.0044 PASS
+MC-A original python  A1_wl            mc=0.9787 exact=0.9763 mcse=0.0015 PASS
+MC-A original python  A2_naive         mc=0.2829 exact=0.2800 mcse=0.0045 PASS
+MC-A original python  A2_wl>=0.95-3SE  mc=0.9935 exact=  -    mcse=0.0008 PASS
+MC-A fixed    allmeta A1_naive         mc=0.2601 exact=0.2561 mcse=0.0044 PASS
+MC-A fixed    allmeta A1_wl            mc=0.9787 exact=0.9763 mcse=0.0015 PASS
+MC-A fixed    allmeta A2_naive         mc=0.2829 exact=0.2800 mcse=0.0045 PASS
+MC-A fixed    allmeta A2_wl>=0.95-3SE  mc=0.9935 exact=  -    mcse=0.0008 PASS
+MC-A fixed    atlas   A1_naive         mc=0.2601 exact=0.2561 mcse=0.0044 PASS
+MC-A fixed    atlas   A1_wl            mc=0.9787 exact=0.9763 mcse=0.0015 PASS
+MC-A fixed    atlas   A2_naive         mc=0.2829 exact=0.2800 mcse=0.0045 PASS
+MC-A fixed    atlas   A2_wl>=0.95-3SE  mc=0.9935 exact=  -    mcse=0.0008 PASS
+MC-A fixed    python  A1_naive         mc=0.2601 exact=0.2561 mcse=0.0044 PASS
+MC-A fixed    python  A1_wl            mc=0.9787 exact=0.9763 mcse=0.0015 PASS
+MC-A fixed    python  A2_naive         mc=0.2829 exact=0.2800 mcse=0.0045 PASS
+MC-A fixed    python  A2_wl>=0.95-3SE  mc=0.9935 exact=  -    mcse=0.0008 PASS
+MC-B original allmeta  H1 9/9  H2 9/9  H3 5/9  WL coverage 0.946-0.998  naive 0.192-0.285  single 0.948-0.998
+MC-B original atlas    H1 9/9  H2 8/9  H3 3/9  WL coverage 0.931-0.999  naive 0.180-0.283  single 0.948-0.998
+MC-B original python   H1 9/9  H2 8/9  H3 3/9  WL coverage 0.933-0.999  naive 0.173-0.278  single 0.948-0.998
+MC-B fixed allmeta     H1 9/9  H2 9/9  H3 5/9  WL coverage 0.946-0.998  naive 0.192-0.286  single 0.948-0.998
+MC-B fixed atlas       H1 9/9  H2 8/9  H3 3/9  WL coverage 0.934-0.999  naive 0.174-0.280  single 0.948-0.998
+MC-B fixed python      H1 9/9  H2 8/9  H3 3/9  WL coverage 0.934-0.999  naive 0.174-0.280  single 0.948-0.998
+planted PD1: 1 new failing checks -> REJECTED (good)
+planted PD2: 154 new failing checks -> REJECTED (good)
+planted PD3: 5 new failing checks -> REJECTED (good)
+planted PD4: 1 new failing checks -> REJECTED (good)
+GATE PASS

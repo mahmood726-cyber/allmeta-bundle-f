@@ -1,0 +1,5 @@
+"defect","description","g1","rejected"
+"P1","rounded_pooled + 0.005 on one focus row","1362406/1362432",TRUE
+"P2","drop review CD000028_pub4_data","1361448/1361592",TRUE
+"P3","truth_pooled + 1e-8 x max(1,|x|) on one row","1362407/1362432",TRUE
+"P4","flip exceeds_fixed on one row","1362407/1362432",TRUE

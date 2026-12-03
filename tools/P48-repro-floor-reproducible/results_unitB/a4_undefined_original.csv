@@ -1,0 +1,11 @@
+"ma_id","type","k","rows_missing_input","rows_size_le0","rows_events_gt_size"
+"CD001920_pub4_data__G2.A5","binary",1,0,0,1
+"CD008469_pub3_data__G1.A6","binary",12,0,0,1
+"CD012426_pub2_data__G1.A3","binary",3,2,2,0
+"CD016001_data__G1.A14","continuous",9,2,2,0
+"CD016001_data__G1.A15","continuous",5,1,1,0
+"CD016001_data__G1.A17","continuous",8,2,2,0
+"CD016002_data__G1.A13","continuous",13,1,1,0
+"CD016002_data__G1.A14","continuous",5,2,2,0
+"CD016002_data__G1.A15","continuous",15,4,4,0
+"CD016002_data__G1.A17","continuous",10,2,2,0

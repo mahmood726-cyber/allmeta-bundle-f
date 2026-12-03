@@ -1,0 +1,5 @@
+"item","n"
+"focus app fail & oracle not",7
+"focus oracle fail & app not",29
+"focus app NaN & oracle defined",9
+"focus both defined & truth differs",0

@@ -1,0 +1,12 @@
+{
+  "title": "Summarising a specification curve: validation archive for the weighted-likelihood correction (speccollapse-reproducible)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Pre-registered validation of the naive inverse-variance pool and the weighted-likelihood t-mixture interval for a specification curve, as implemented in the spec-collapse-atlas web page and Python engine and in the allmeta spec-collapse web page, against metafor 5.2.1 and closed forms, with known-answer and random-effects Monte Carlo simulations. Validated sources: <ATLAS_RELEASE> (<ATLAS_RELEASE_DOI>), <ALLMETA_RELEASE> (<ALLMETA_RELEASE_DOI>).",
+  "creators": [{"name": "Ahmad, Mahmood"}],
+  "related_identifiers": [
+    {"identifier": "<ATLAS_RELEASE_DOI>", "relation": "isSupplementTo", "scheme": "doi"},
+    {"identifier": "<ALLMETA_RELEASE_DOI>", "relation": "isSupplementTo", "scheme": "doi"}
+  ]
+}

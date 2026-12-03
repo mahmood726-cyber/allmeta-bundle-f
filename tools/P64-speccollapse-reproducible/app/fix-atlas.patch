@@ -1,0 +1,380 @@
+diff --git a/index.html b/index.html
+index 6c48b9d..fd7f759 100644
+--- a/index.html
++++ b/index.html
+@@ -110,13 +110,10 @@ function normCDF(x){return 0.5*(1+erf(x/Math.SQRT2));}
+ function erf(x){const t=1/(1+0.3275911*Math.abs(x));
+   const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);
+   return x>=0?y:-y;}
+-function tCrit(df){ // ~97.5% t quantile via small lookup + normal tail
+-  const tab={1:12.706,2:4.303,3:3.182,4:2.776,5:2.571,6:2.447,7:2.365,8:2.306,
+-    9:2.262,10:2.228,12:2.179,15:2.131,20:2.086,30:2.042};
+-  if(tab[df])return tab[df];
+-  const keys=Object.keys(tab).map(Number).filter(k=>k<=df);
+-  if(df>=40)return Z+ (2.0-Z)*30/df;
+-  return tab[Math.max(...keys)]||Z;
++function tCrit(df){ // exact 97.5% t quantile: bisection on tCDF
++  let lo=0,hi=4;while(tCDF(hi,df)<0.975)hi*=2;
++  for(let i=0;i<200;i++){const m=(lo+hi)/2;if(tCDF(m,df)<0.975)lo=m;else hi=m;}
++  return (lo+hi)/2;
+ }
+ function feMean(y,v){let sw=0,s=0;for(let i=0;i<y.length;i++){const w=1/v[i];sw+=w;s+=w*y[i];}return s/sw;}
+ function tau2DL(y,v){const k=y.length;if(k<2)return 0;const m=feMean(y,v);
+@@ -148,24 +145,32 @@ function gammaln(x){const c=[76.18009172947146,-86.50532032941677,24.01409824083
+ function betacf(a,b,x){const EPS=3e-12,FPMIN=1e-300;let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<FPMIN)d=FPMIN;d=1/d;let h=d;for(let m=1;m<=200;m++){let m2=2*m,aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<FPMIN)d=FPMIN;c=1+aa/c;if(Math.abs(c)<FPMIN)c=FPMIN;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<FPMIN)d=FPMIN;c=1+aa/c;if(Math.abs(c)<FPMIN)c=FPMIN;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<EPS)break;}return h;}
+ function ibeta(x,a,b){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(gammaln(a+b)-gammaln(a)-gammaln(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b;}
+ function tCDF(t,df){const x=df/(df+t*t),ib=ibeta(x,df/2,0.5);return t>0?1-0.5*ib:0.5*ib;}
+-// Duval-Tweedie L0 trim-and-fill (mirrors spec_collapse/engine.py trim_and_fill)
+-function trimFill(y,v,estFn){const k=y.length;if(k<3)return [y.slice(),v.slice()];
+-  let th=rePool(y,v,estFn(y,v)).theta;let di=y.map(a=>a-th);
+-  const side=di.filter(d=>d>0).length>di.filter(d=>d<0).length?'right':'left';
+-  let yc=y.slice(),vc=v.slice();
+-  for(let it=0;it<20;it++){th=rePool(yc,vc,estFn(yc,vc)).theta;di=y.map(a=>a-th);
+-    const ord=[...Array(k).keys()].sort((a,b)=>Math.abs(di[a])-Math.abs(di[b]));
+-    const signed=new Array(k).fill(0);ord.forEach((idx,i)=>{signed[idx]=(i+1)*Math.sign(di[idx]);});
+-    const S=side==='right'?signed.filter(s=>s>0).reduce((a,b)=>a+b,0):signed.filter(s=>s<0).reduce((a,b)=>a-b,0);
+-    const k0=Math.max(0,Math.round((4*S-k*(k+1))/(2*k+1)));if(k0===0)break;
+-    const order=[...Array(k).keys()].sort((a,b)=>di[a]-di[b]);
+-    const idxs=side==='right'?order.slice(k-k0):order.slice(0,k0);
+-    const yf=y.slice(),vf=v.slice();idxs.forEach(ix=>{yf.push(2*th-y[ix]);vf.push(v[ix]);});
+-    if(yf.length===yc.length){let same=true;for(let i=0;i<yf.length;i++)if(Math.abs(yf[i]-yc[i])>1e-10){same=false;break;}if(same)break;}
+-    yc=yf;vc=vf;}
+-  return [yc,vc];}
++// Duval-Tweedie L0 trim-and-fill, as metafor::trimfill.rma.uni (default side rule, estimator L0)
++function regFit(y,x,v,t2){const k=y.length;let S0=0,S1=0,S2=0,Sy=0,Sxy=0,T0=0,T1=0,T2=0;const w=[];
++  for(let i=0;i<k;i++){const wi=1/(v[i]+t2);w.push(wi);S0+=wi;S1+=wi*x[i];S2+=wi*x[i]*x[i];Sy+=wi*y[i];Sxy+=wi*x[i]*y[i];T0+=wi*wi;T1+=wi*wi*x[i];T2+=wi*wi*x[i]*x[i];}
++  const D=S0*S2-S1*S1;if(!(D>1e-12*S0*S2))return null;
++  const b1=(S0*Sxy-S1*Sy)/D,b0=(Sy-b1*S1)/S0;let Q=0,Q2=0;for(let i=0;i<k;i++){const e=y[i]-b0-b1*x[i];Q+=w[i]*e*e;Q2+=w[i]*w[i]*e*e;}
++  return {b1,Q,Q2,w,S0,S1,S2,D,trP:S0-(S2*T0-2*S1*T1+S0*T2)/D};}
++function regTrPP(f,x){let s=0;const k=x.length;for(let i=0;i<k;i++)for(let j=0;j<k;j++){const h=(f.S2-f.S1*(x[i]+x[j])+f.S0*x[i]*x[j])/f.D;const p=(i===j?f.w[i]:0)-f.w[i]*f.w[j]*h;s+=p*p;}return s;}
++function regSlope(y,v,en){const k=y.length,df=k-2,x=v.map(Math.sqrt),f=regFit(y,x,v,0);if(!f)return 0;let t2=0;
++  if(en==='DL'){t2=df>0?Math.max(0,(f.Q-df)/f.trP):0;}
++  else if(en==='PM'){if(f.Q>df){let lo=0,hi=1,g=regFit(y,x,v,hi);for(let i=0;i<200&&g.Q>df;i++){hi*=2;g=regFit(y,x,v,hi);}
++    for(let i=0;i<200;i++){const m=(lo+hi)/2;if(regFit(y,x,v,m).Q>df)lo=m;else hi=m;}t2=(lo+hi)/2;}}
++  else{t2=df>0?Math.max(0,(f.Q-df)/f.trP):0;for(let i=0;i<1000;i++){const c=regFit(y,x,v,t2);const nw=Math.max(0,t2+(c.Q2-c.trP)/regTrPP(c,x));if(Math.abs(nw-t2)<1e-11){t2=nw;break;}t2=nw;}}
++  return regFit(y,x,v,t2).b1;}
++function trimFill(y,v,en){const k=y.length;if(k<3)return [y.slice(),v.slice()];const estFn=ESTS[en];
++  const side=regSlope(y,v,en)<0?'right':'left',s=side==='left'?1:-1;
++  const ord=[...Array(k).keys()].sort((a,b)=>s*y[a]-s*y[b]),z=ord.map(i=>s*y[i]),vz=ord.map(i=>v[i]);
++  let k0=0,sav=-1,beta=0,iter=0;
++  while(k0!==sav&&k0<k&&iter<100){sav=k0;iter++;const zt=z.slice(0,k-k0),vt=vz.slice(0,k-k0);beta=rePool(zt,vt,estFn(zt,vt)).theta;
++    const r=[...Array(k).keys()].sort((a,b)=>Math.abs(z[a]-beta)-Math.abs(z[b]-beta)||a-b),rank=new Array(k);r.forEach((idx,i)=>{rank[idx]=i+1;});
++    let Sr=0;for(let i=0;i<k;i++)if(z[i]-beta>0)Sr+=rank[i];
++    k0=Math.max(0,Math.round((4*Sr-k*(k+1))/(2*k-1)));}
++  k0=Math.min(k0,k-1);const yf=y.slice(),vf=v.slice();
++  for(let t=k-k0;t<k;t++){yf.push(s*(2*beta-z[t]));vf.push(vz[t]);}
++  return [yf,vf];}
+ function enumerate(y,v){const specs=[];for(const[ol,yy,vv]of outlierVariants(y,v))for(const en in ESTS)for(const pb of['raw','tf']){
+-  let Y=yy,V=vv;if(pb==='tf'){if(yy.length<3)continue;[Y,V]=trimFill(yy,vv,ESTS[en]);}
++  let Y=yy,V=vv;if(pb==='tf'){if(yy.length<3)continue;[Y,V]=trimFill(yy,vv,en);}
+   const t2=ESTS[en](Y,V);const p=rePool(Y,V,t2);for(const cm of['Wald','HKSJ']){
+     const ci=cm==='Wald'?ciWald(p.theta,p.varWald):ciHKSJ(Y,V,p.theta,t2);
+     specs.push({theta:p.theta,v:ci.v,lo:ci.lo,hi:ci.hi,k:Y.length,sig:(ci.lo>0||ci.hi<0)});}}return specs;}
+@@ -177,7 +182,7 @@ function aggregates(specs){const n=specs.length;const th=specs.map(s=>s.theta),v
+   const df=specs.map(s=>Math.max(1,(s.k||2)-1));
+   const mean=th.reduce((a,b)=>a+b,0)/n;let wi=0,bt=0;for(let i=0;i<n;i++){const sc=df[i]>2?df[i]/(df[i]-2):1;wi+=vr[i]*sc/n;bt+=(th[i]-mean)**2/n;}
+   const mix=x=>{let s=0;for(let i=0;i<n;i++)s+=tCDF((x-th[i])/sd[i],df[i]);return s/n;};
+-  const loB=Math.min(...th.map((t,i)=>t-9*sd[i])),hiB=Math.max(...th.map((t,i)=>t+9*sd[i]));
++  let loB=Math.min(...th.map((t,i)=>t-9*sd[i])),hiB=Math.max(...th.map((t,i)=>t+9*sd[i]));while(mix(loB)>0.025)loB-=hiB-loB;while(mix(hiB)<0.975)hiB+=hiB-loB;
+   const inv=p=>{let a=loB,b=hiB;for(let i=0;i<200;i++){const m=(a+b)/2;if(mix(m)<p)a=m;else b=m;}return (a+b)/2;};
+   const wl={theta:mean,lo:inv(0.025),hi:inv(0.975),within:wi,between:bt};wl.sig=(wl.lo>0||wl.hi<0);
+   const pct=specs.filter(s=>s.sig).length/n*100;
+diff --git a/spec_collapse/engine.py b/spec_collapse/engine.py
+index 9b92aa9..d7b0731 100644
+--- a/spec_collapse/engine.py
++++ b/spec_collapse/engine.py
+@@ -96,6 +96,7 @@ def tau2_reml(yi, vi, tol=1e-9, max_iter=200):
+ 
+ 
+ TAU2_ESTIMATORS = {"DL": tau2_dl, "REML": tau2_reml, "PM": tau2_pm}
++_EST_NAME = {f: n for n, f in TAU2_ESTIMATORS.items()}
+ 
+ # --------------------------------------------------------------------------
+ # pooling + CI
+@@ -172,49 +173,104 @@ def _outlier_variants(yi, vi):
+ # --------------------------------------------------------------------------
+ 
+ 
+-def trim_and_fill(y, v, est):
+-    """Return (y_filled, v_filled) after Duval-Tweedie L0 trim-and-fill.
++def _reg_fit(y, x, v, t2):
++    w = [1.0 / (vi + t2) for vi in v]
++    S0 = sum(w); S1 = sum(wi * xi for wi, xi in zip(w, x)); S2 = sum(wi * xi * xi for wi, xi in zip(w, x))
++    Sy = sum(wi * yi for wi, yi in zip(w, y)); Sxy = sum(wi * xi * yi for wi, xi, yi in zip(w, x, y))
++    T0 = sum(wi * wi for wi in w); T1 = sum(wi * wi * xi for wi, xi in zip(w, x))
++    T2 = sum(wi * wi * xi * xi for wi, xi in zip(w, x))
++    D = S0 * S2 - S1 * S1
++    if not D > 1e-12 * S0 * S2:
++        return None
++    b1 = (S0 * Sxy - S1 * Sy) / D
++    b0 = (Sy - b1 * S1) / S0
++    e = [yi - b0 - b1 * xi for yi, xi in zip(y, x)]
++    Q = sum(wi * ei * ei for wi, ei in zip(w, e))
++    Q2 = sum(wi * wi * ei * ei for wi, ei in zip(w, e))
++    return dict(b1=b1, Q=Q, Q2=Q2, w=w, S0=S0, S1=S1, S2=S2, D=D, trP=S0 - (S2 * T0 - 2 * S1 * T1 + S0 * T2) / D)
++
++
++def _reg_trpp(f, x):
++    s = 0.0
++    for i, xi in enumerate(x):
++        for j, xj in enumerate(x):
++            h = (f["S2"] - f["S1"] * (xi + xj) + f["S0"] * xi * xj) / f["D"]
++            p = (f["w"][i] if i == j else 0.0) - f["w"][i] * f["w"][j] * h
++            s += p * p
++    return s
++
++
++def _reg_slope(y, v, est_name):
++    """Slope of the regression of y on sqrt(v) with tau^2 from the same estimator: metafor::trimfill's side rule."""
++    df = len(y) - 2
++    x = [math.sqrt(vi) for vi in v]
++    f = _reg_fit(y, x, v, 0.0)
++    if f is None:
++        return 0.0
++    t2 = 0.0
++    if est_name == "DL":
++        t2 = max(0.0, (f["Q"] - df) / f["trP"]) if df > 0 else 0.0
++    elif est_name == "PM":
++        if f["Q"] > df:
++            lo, hi = 0.0, 1.0
++            for _ in range(200):
++                if _reg_fit(y, x, v, hi)["Q"] <= df:
++                    break
++                hi *= 2
++            for _ in range(200):
++                m = (lo + hi) / 2
++                if _reg_fit(y, x, v, m)["Q"] > df:
++                    lo = m
++                else:
++                    hi = m
++            t2 = (lo + hi) / 2
++    else:
++        t2 = max(0.0, (f["Q"] - df) / f["trP"]) if df > 0 else 0.0
++        for _ in range(1000):
++            c = _reg_fit(y, x, v, t2)
++            nw = max(0.0, t2 + (c["Q2"] - c["trP"]) / _reg_trpp(c, x))
++            if abs(nw - t2) < 1e-11:
++                t2 = nw
++                break
++            t2 = nw
++    return _reg_fit(y, x, v, t2)["b1"]
+ 
+-    Ported from fragility-atlas/src/corrections.py (R-validated): auto side
+-    detection, L0 estimator k0 = round((4*S - k(k+1)) / (2k-1)), reflect the k0
+-    most extreme studies about the current pooled estimate, iterate.
+ 
+-    NOTE: denominator is (2k-1) per Duval & Tweedie (2000) / metafor::trimfill.
+-    A prior version used (2k+1), which systematically under-imputed k0; that bug
+-    was mirrored in the fragility-atlas reference this was ported from (both fixed
+-    2026-07-10). See tests for the metafor-anchored k0 check.
++def trim_and_fill(y, v, est):
++    """Return (y_filled, v_filled) after Duval-Tweedie L0 trim-and-fill, as metafor::trimfill.rma.uni.
++
++    Side: sign of the regression of y on sqrt(v) with the same tau^2 estimator (slope < 0 -> right).
++    Iterate on z = s*y sorted ascending: pool the k - k0 smallest (the trimmed set) -> beta; signed ranks of z - beta;
++    k0 = max(0, round((4*Sr - k(k+1)) / (2k-1))). Imputed values reflect the k0 largest about beta.
+     """
+-    import numpy as np
+     k = len(y)
+     if k < 3:
+         return list(y), list(v)
+-    yA = np.asarray(y, float)
+-    vA = np.asarray(v, float)
+-    t2 = est(list(yA), list(vA))
+-    theta0 = re_pool(list(yA), list(vA), t2)[0]
+-    di = yA - theta0
+-    side = "right" if (di > 0).sum() > (di < 0).sum() else "left"
+-    yc, vc = yA.copy(), vA.copy()
+-    for _ in range(20):
+-        t2 = est(list(yc), list(vc))
+-        theta0 = re_pool(list(yc), list(vc), t2)[0]
+-        di = yA - theta0
+-        ranks = np.argsort(np.abs(di))
+-        signed = np.zeros(k)
+-        for i, r in enumerate(ranks):
+-            signed[r] = (i + 1) * np.sign(di[r])
+-        S = signed[signed > 0].sum() if side == "right" else np.abs(signed[signed < 0]).sum()
+-        k0 = max(0, round((4 * S - k * (k + 1)) / (2 * k - 1)))
+-        if k0 == 0:
+-            break
+-        order = np.argsort(di)
+-        idx = order[-k0:] if side == "right" else order[:k0]
+-        yf = np.concatenate([yA, 2 * theta0 - yA[idx]])
+-        vf = np.concatenate([vA, vA[idx]])
+-        if len(yf) == len(yc) and np.allclose(yf, yc, atol=1e-10):
+-            break
+-        yc, vc = yf, vf
+-    return list(yc), list(vc)
++    y = [float(a) for a in y]
++    v = [float(a) for a in v]
++    side = "right" if _reg_slope(y, v, _EST_NAME[est]) < 0 else "left"
++    s = 1.0 if side == "left" else -1.0
++    order = sorted(range(k), key=lambda i: s * y[i])
++    z = [s * y[i] for i in order]
++    vz = [v[i] for i in order]
++    k0, sav, beta, iters = 0, -1, 0.0, 0
++    while k0 != sav and k0 < k and iters < 100:
++        sav = k0
++        iters += 1
++        zt, vt = z[:k - k0], vz[:k - k0]
++        beta = re_pool(zt, vt, est(zt, vt))[0]
++        ranks = sorted(range(k), key=lambda i: abs(z[i] - beta))
++        rank = [0] * k
++        for r, i in enumerate(ranks):
++            rank[i] = r + 1
++        Sr = sum(rank[i] for i in range(k) if z[i] - beta > 0)
++        k0 = max(0, int(math.floor((4 * Sr - k * (k + 1)) / (2 * k - 1) + 0.5)))
++    k0 = min(k0, k - 1)
++    yf, vf = list(y), list(v)
++    for t in range(k - k0, k):
++        yf.append(s * (2 * beta - z[t]))
++        vf.append(vz[t])
++    return yf, vf
+ 
+ 
+ def _re_loglik(y, v, theta, tau2):
+diff --git a/tests/test_engine.py b/tests/test_engine.py
+index b2adf9b..10fc24e 100644
+--- a/tests/test_engine.py
++++ b/tests/test_engine.py
+@@ -137,20 +137,18 @@ def test_trim_and_fill_matches_fragility_atlas():
+         assert mine == pytest.approx(ref, abs=1e-6)
+ 
+ 
+-def test_trim_and_fill_l0_denominator_is_2k_minus_1():
+-    """Self-contained anchor for the Duval-Tweedie/metafor L0 denominator (2k-1).
+-
+-    Breaks the circular 'matches fragility-atlas' check above: on this fixed
+-    input (k=6, S=12) the correct (2k-1)=11 denominator gives k0=round(6/11)=1
+-    -> exactly one study imputed (len grows by 1). The old (2k+1)=13 bug gives
+-    k0=round(6/13)=0 -> no fill. This assertion holds regardless of any external
+-    reference implementation.
++def test_trim_and_fill_l0_matches_metafor_on_fixed_input():
++    """Anchor on metafor 5.2.1 trimfill(rma(yi, vi, method="DL"), estimator="L0"): side right, k0 = 3.
++
++    Until 3 Nov 2026 this test asserted k0 = 1 (the behaviour of the earlier algorithm, not metafor's).
+     """
+     from spec_collapse.engine import trim_and_fill, tau2_dl
+     yi = [-1.125, 0.193, -0.291, 0.055, -0.038, 0.101]
+     vi = [s ** 2 for s in (0.472, 0.126, 0.437, 0.127, 0.238, 0.272)]
+     yf, vf = trim_and_fill(yi, vi, tau2_dl)
+-    assert len(yf) == len(yi) + 1  # k0 == 1 under (2k-1); would be 0 under (2k+1)
++    assert len(yf) == len(yi) + 3
++    assert sorted(yf[6:]) == pytest.approx([0.28249537330974, 0.53549537330974, 1.36949537330974], abs=1e-6)
++    assert sorted(vf[6:]) == pytest.approx(sorted([0.056644, 0.190969, 0.222784]), abs=1e-12)
+ 
+ 
+ def test_weighting_schemes_select_correctly():
+@@ -169,3 +167,65 @@ def test_t_mixture_wider_than_normal_mixture():
+     wt = weighted_likelihood(specs, components="t")
+     wn = weighted_likelihood(specs, components="normal")
+     assert (wt["ci_high"] - wt["ci_low"]) >= (wn["ci_high"] - wn["ci_low"]) - 1e-9
++
++
++# metafor 5.2.1: trimfill(rma(y, v, method = m), estimator = "L0"). Side comes from the regression on sqrt(v) fitted with
++# the same tau2 method, and imputed values reflect about the estimate of the TRIMMED set.
++TF_Y = [-0.4161741518246373, 0.3937363511942834, -0.05876383965147141, 0.035980276871680233, -0.14766792180929716]
++TF_V = [0.2252, 0.0368, 0.0154, 0.0512, 0.0154]
++TF_REF = {"DL": 0.45779473046336, "PM": 0.46281690560161, "REML": 0.46030020064491}
++
++
++@pytest.mark.parametrize("name", ["DL", "PM", "REML"])
++def test_trim_and_fill_matches_metafor(name):
++    from spec_collapse.engine import TAU2_ESTIMATORS, trim_and_fill
++    yf, vf = trim_and_fill(TF_Y, TF_V, TAU2_ESTIMATORS[name])
++    assert len(yf) == 6 and vf[5] == 0.2252
++    assert abs(yf[5] - TF_REF[name]) < 1e-6
++
++
++PAGE_T = """
++const fs=require('fs');const h=fs.readFileSync('index.html','utf8');
++const a=h.indexOf('const Z ='),b=h.indexOf('// ---------- render');
++eval(h.slice(a,b).replace(/\bconst ESTS\b/,'var ESTS').replace(/\bconst Z\b/,'var Z')+';globalThis.T={tCrit,enumerate};');
++const sp=T.enumerate(%s,%s);
++console.log(JSON.stringify({t:[11,13,14,41].map(T.tCrit),th:[sp[2].theta,sp[10].theta,sp[6].theta],k:sp[2].k}));
++"""
++
++
++def _page(js):
++    import json
++    import os
++    import shutil
++    import subprocess
++    if shutil.which("node") is None:
++        pytest.skip("node not installed")
++    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++    r = subprocess.run(["node", "-e", js], capture_output=True, text=True, cwd=root, timeout=60)
++    assert r.returncode == 0, r.stderr
++    return json.loads(r.stdout.strip().splitlines()[-1])
++
++
++def test_page_t_quantile_matches_r():
++    o = _page(PAGE_T % (TF_Y, TF_V))
++    for got, want in zip(o["t"], [2.20098516009, 2.16036865646, 2.14478668792, 2.01954097044]):
++        assert abs(got - want) < 1e-9
++
++
++def test_page_trim_fill_matches_metafor():
++    o = _page(PAGE_T % (TF_Y, TF_V))          # DL, PM, REML pooled estimate after filling (metafor 5.2.1)
++    assert o["k"] == 6
++    for got, want in zip(o["th"], [0.0177637124006, 0.01872638582024, 0.0200494515942]):
++        assert abs(got - want) < 1e-6
++
++
++def test_page_mixture_bounds_with_one_df():
++    """k = 2 gives t_1 components: the 0.975 quantile is 12.7 scale units from the centre, beyond the page's old 9-sd bracket."""
++    from spec_collapse.aggregators import weighted_likelihood
++    y, v = [0.1, 0.5], [0.04, 0.09]
++    js = PAGE_T.replace("console.log(JSON.stringify({t:", "const ag=T.aggregates(sp);console.log(JSON.stringify({lo:ag.wl.lo,hi:ag.wl.hi,t:") \
++        .replace("{tCrit,enumerate}", "{tCrit,enumerate,aggregates}").replace("th:[sp[2].theta,sp[10].theta,sp[6].theta],k:sp[2].k", "n:sp.length")
++    o = _page(js % (y, v))
++    w = weighted_likelihood(enumerate_specs(y, v))
++    assert o["n"] == 6
++    assert abs(o["lo"] - w["ci_low"]) < 1e-6 and abs(o["hi"] - w["ci_high"]) < 1e-6
+diff --git a/tests/test_proof_baselines.py b/tests/test_proof_baselines.py
+index 5101b03..0205e04 100644
+--- a/tests/test_proof_baselines.py
++++ b/tests/test_proof_baselines.py
+@@ -140,28 +140,10 @@ def test_trim_and_fill_baseline():
+     y = [0.10, 0.20, 0.15, 0.30, 0.25, 0.40, 0.90, 1.10]
+     v = [0.05, 0.04, 0.06, 0.05, 0.04, 0.05, 0.06, 0.05]
+     yf, vf = trim_and_fill(y, v, tau2_dl)
+-    # k0 == 1: exactly one reflected study appended (right side)
+-    assert len(yf) == len(y) + 1
+-    assert len(vf) == len(v) + 1
+-    # original studies preserved unchanged at the front
+-    for a, b in zip(yf[:len(y)], y):
+-        assert math.isclose(float(a), b, rel_tol=0, abs_tol=1e-12)
+-    for a, b in zip(vf[:len(v)], v):
+-        assert math.isclose(float(a), b, rel_tol=0, abs_tol=1e-12)
+-    # imputed point reflects the most-extreme positive study (1.10) about the
+-    # iterated RE pooled mean; verified value from independent Duval-Tweedie L0 oracle
+-    assert math.isclose(float(yf[-1]), 0.8294519724889389, rel_tol=0, abs_tol=1e-9)
+-    # imputed variance inherits the reflected study's variance (0.05)
+-    assert math.isclose(float(vf[-1]), 0.05, rel_tol=0, abs_tol=1e-12)
+-    # reflection identity: imputed == 2*theta - y_extreme  => theta consistent both ways
+-    theta_from_fill = (float(yf[-1]) + 1.10) / 2.0
+-    assert math.isclose(theta_from_fill, 0.9647259862444695, rel_tol=0, abs_tol=1e-9)
+-
+-    # symmetric-ish data still yields a small fill via L0 rounding (k0==1 here)
+-    ys = [-0.4, -0.2, -0.1, 0.0, 0.1, 0.2, 0.4]
+-    vs = [0.05] * 7
+-    yfs, _ = trim_and_fill(ys, vs, tau2_dl)
+-    assert len(yfs) == len(ys) + 1
++    # metafor 5.2.1 trimfill(rma(y, v, method="DL"), estimator="L0"): side left, k0 = 0, no fill.
++    # Until 3 Nov 2026 this test pinned k0 = 1 on the right, the earlier algorithm's output, not metafor's.
++    assert list(map(float, yf)) == y
++    assert list(map(float, vf)) == v
+ 
+     # k<3 short-circuits to identity (no fill)
+     y2, v2 = [0.1, 0.2], [0.05, 0.04]
+@@ -306,6 +288,7 @@ def test_run_coverage_baseline():
+     # Updated 2026-07-10 after the trim-and-fill L0 denominator fix (2k+1 -> 2k-1),
+     # which flows through the 36-spec WL aggregation. All three stay within the
+     # sanity bounds asserted above; only the exact pinned values shifted.
+-    assert abs(r["coverage_naive_ivre"] - 0.18) < 1e-9
++    # Updated again 3 Nov 2026 after trim_and_fill was aligned with metafor::trimfill.
++    assert abs(r["coverage_naive_ivre"] - 0.17333333333333334) < 1e-9
+     assert abs(r["coverage_weighted_likelihood"] - 0.9516666666666667) < 1e-9
+-    assert abs(r["type1_naive_ivre"] - 0.82) < 1e-9
++    assert abs(r["type1_naive_ivre"] - 0.8266666666666667) < 1e-9

@@ -1,0 +1,93 @@
+diff --git a/src/repro_floor_atlas/precision_floor.py b/src/repro_floor_atlas/precision_floor.py
+index 256b274..ac30dc9 100644
+--- a/src/repro_floor_atlas/precision_floor.py
++++ b/src/repro_floor_atlas/precision_floor.py
+@@ -72,10 +72,24 @@ def _round_to(arr: np.ndarray, dp: int) -> np.ndarray:
+ 
+ 
+ def _pool_fixed_effect(yi: np.ndarray, vi: np.ndarray) -> float:
+-    """Inverse-variance fixed-effect pooled estimate. Guard vi <= 0."""
+-    vi_safe = np.where(vi > 0, vi, np.finfo(float).eps)
+-    w = 1.0 / vi_safe
+-    return float(np.sum(w * yi) / np.sum(w))
++    """Inverse-variance fixed-effect pooled estimate, with metafor rma(method="EE") semantics.
++
++    Studies with a missing (NaN) effect or variance are omitted. A study with vi <= 0 has infinite
++    weight, so the pooled value is undefined (NaN; the classifier counts NaN as a failure). vi = inf
++    gives weight 0. No valid study -> NaN. (Before this fix every vi that was not > 0, including NaN,
++    was replaced by machine epsilon, so a study with a missing SD/SE took ~all the weight.)
++    """
++    yi = np.asarray(yi, dtype=float)
++    vi = np.asarray(vi, dtype=float)
++    keep = ~(np.isnan(yi) | np.isnan(vi))
++    yi, vi = yi[keep], vi[keep]
++    if yi.size == 0 or np.any(vi <= 0):
++        return float("nan")
++    w = 1.0 / vi
++    sw = np.sum(w)
++    if not np.isfinite(sw) or sw <= 0:
++        return float("nan")
++    return float(np.sum(np.where(w > 0, w * yi, 0.0)) / sw)
+ 
+ 
+ def _yi_vi_truth(ma: MAInputs) -> tuple[np.ndarray, np.ndarray]:
+diff --git a/tests/test_missing_variance.py b/tests/test_missing_variance.py
+new file mode 100644
+index 0000000..5d3fa97
+--- /dev/null
++++ b/tests/test_missing_variance.py
+@@ -0,0 +1,54 @@
++"""Regression tests (P48 validation): studies with missing or zero variance.
++
++Requirement (metafor rma(method="EE") behaviour, the R comparator):
++- a study with a missing effect or a missing variance is omitted from the pool, it does not dominate it
++  and does not turn the pooled value into NaN;
++- a study with variance <= 0 has infinite weight, so the inverse-variance pooled value is undefined (NaN),
++  which the classifier then counts as a failure;
++- a study with infinite variance gets weight 0.
++"""
++
++from __future__ import annotations
++
++import math
++
++import numpy as np
++
++from repro_floor_atlas.precision_floor import _pool_fixed_effect
++
++
++def _ref(yi, vi):
++    w = 1.0 / np.asarray(vi)
++    return float(np.sum(w * np.asarray(yi)) / np.sum(w))
++
++
++def test_missing_variance_study_is_omitted_not_dominant():
++    yi = np.array([0.10, 0.20, 1.30])
++    vi = np.array([0.04, 0.02, np.nan])
++    got = _pool_fixed_effect(yi, vi)
++    assert abs(got - _ref(yi[:2], vi[:2])) < 1e-12
++    assert abs(got - 1.30) > 0.5  # the old behaviour returned the missing-variance study's own effect
++
++
++def test_missing_effect_study_is_omitted_not_nan():
++    yi = np.array([0.10, np.nan, 0.30])
++    vi = np.array([0.04, 0.02, 0.05])
++    got = _pool_fixed_effect(yi, vi)
++    assert math.isfinite(got)
++    assert abs(got - _ref(yi[[0, 2]], vi[[0, 2]])) < 1e-12
++
++
++def test_zero_variance_makes_pool_undefined():
++    yi = np.array([0.10, 0.20])
++    vi = np.array([0.0, 0.02])
++    assert math.isnan(_pool_fixed_effect(yi, vi))
++
++
++def test_infinite_variance_gets_zero_weight():
++    yi = np.array([0.10, 0.20, 5.0])
++    vi = np.array([0.04, 0.02, np.inf])
++    assert abs(_pool_fixed_effect(yi, vi) - _ref(yi[:2], vi[:2])) < 1e-12
++
++
++def test_no_valid_study_is_undefined():
++    assert math.isnan(_pool_fixed_effect(np.array([np.nan]), np.array([0.1])))

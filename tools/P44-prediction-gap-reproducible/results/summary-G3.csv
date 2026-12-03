@@ -1,0 +1,4 @@
+"category","checks","passed"
+"G3_committed_csv_vs_oracle",7010,7010
+"G3_fresh_csv_vs_oracle",7010,7010
+"G3_summary_fresh_vs_committed",45,45

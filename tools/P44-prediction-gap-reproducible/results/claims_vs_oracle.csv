@@ -1,0 +1,22 @@
+"source","corpus","claim","stated","oracle","oracle_rounded","match"
+"manuscript","C501","Pairwise70 reviews (files)",501,501,501,TRUE
+"manuscript","C501","eligible reviews",403,403,403,TRUE
+"manuscript","C501","significant (CI excludes null)",189,189,189,TRUE
+"manuscript","C501","false reassurance",132,132,132,TRUE
+"manuscript","C501","concordant significant",57,57,57,TRUE
+"manuscript","C501","non-significant",214,214,214,TRUE
+"manuscript","C501","false reassurance % of significant",69.8,69.8,69.8,TRUE
+"manuscript","C501","significant % of all",46.9,46.8982630272953,46.9,TRUE
+"manuscript","C501","concordant significant % of all",14.1,14.1439205955335,14.1,TRUE
+"manuscript","C501","concordant significant % of significant",30.2,30.1587301587302,30.2,TRUE
+"manuscript","C501","mean PI/CI ratio",3.12,3.12,3.12,TRUE
+"manuscript","C501","median PI/CI ratio",2.62,2.62,2.62,TRUE
+"manuscript","C501","false reassurance % at I2 [0,25)",42,42.31,42,TRUE
+"manuscript","C501","false reassurance % at I2 [50,75)",95,95.35,95,TRUE
+"figure3 title","C501","false reassurance % at I2 [0,25) (title says 45%)",45,42.31,42,FALSE
+"E156 #136 body","C595","eligible reviews",473,473,473,TRUE
+"E156 #136 body","C595","significant",217,217,217,TRUE
+"E156 #136 body","C595","false reassurance",156,156,156,TRUE
+"E156 #136 body","C595","false reassurance %",71.9,71.9,71.9,TRUE
+"E156 #136 body","C595","mean PI/CI ratio",3.14,3.14,3.14,TRUE
+"E156 #136 body","C595","I2 > 50% (% of reviews)",30.7,30.7,30.7,TRUE

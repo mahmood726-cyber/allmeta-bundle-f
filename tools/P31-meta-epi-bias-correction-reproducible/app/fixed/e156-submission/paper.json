@@ -1,0 +1,96 @@
+{
+  "title": "Bias-Correction Methods Reveal Underestimation by Observational Studies",
+  "slug": "meta-epidemiology-bias-correction",
+  "author": "Mahmood Ahmad",
+  "date": "2026-03-26",
+  "body": "Do standard random-effects meta-analyses mask systematic publication bias in meta-epidemiological comparisons of randomized and observational studies? We assembled 57 ratio-of-ratios comparisons from the IMPACT-HTA database and a BMC Medicine 2022 review covering cardiovascular, oncology, and infectious disease domains. Seven correction methods including REML, Hartung-Knapp, PET-PEESE, trim-and-fill, limit meta-analysis, selection models, and Bayesian MCMC were applied to each comparison against the standard uncorrected estimate. The standard estimate showed no significant bias, but after correction all convergent methods indicated 9 to 13 percent underestimation by observational studies, with median corrected RR 0.887 (95% CI 0.764 to 0.989). Selection models failed for all three specifications due to insufficient sample size, while extreme heterogeneity at I-squared 91.2 percent was driven by 35 percent discordant comparisons. Stratification by a novel discordance index revealed that 64.9 percent of comparisons show agreement below the two-fold divergence threshold. However, a limitation is that the 57-comparison sample restricts statistical power for subgroup-specific bias correction estimates.",
+  "word_count": 156,
+  "sentence_count": 7,
+  "sentences": [
+    {
+      "role": "Question",
+      "text": "Do standard random-effects meta-analyses mask systematic publication bias in meta-epidemiological comparisons of randomized and observational studies?"
+    },
+    {
+      "role": "Dataset",
+      "text": "We assembled 57 ratio-of-ratios comparisons from the IMPACT-HTA database and a BMC Medicine 2022 review covering cardiovascular, oncology, and infectious disease domains."
+    },
+    {
+      "role": "Method",
+      "text": "Seven correction methods including REML, Hartung-Knapp, PET-PEESE, trim-and-fill, limit meta-analysis, selection models, and Bayesian MCMC were applied to each comparison against the standard uncorrected estimate."
+    },
+    {
+      "role": "Primary result",
+      "text": "The standard estimate showed no significant bias, but after correction all convergent methods indicated 9 to 13 percent underestimation by observational studies, with median corrected RR 0.887 (95% CI 0.764 to 0.989)."
+    },
+    {
+      "role": "Robustness",
+      "text": "Selection models failed for all three specifications due to insufficient sample size, while extreme heterogeneity at I-squared 91.2 percent was driven by 35 percent discordant comparisons."
+    },
+    {
+      "role": "Interpretation",
+      "text": "Stratification by a novel discordance index revealed that 64.9 percent of comparisons show agreement below the two-fold divergence threshold."
+    },
+    {
+      "role": "Boundary",
+      "text": "However, a limitation is that the 57-comparison sample restricts statistical power for subgroup-specific bias correction estimates."
+    }
+  ],
+  "notes": {
+    "app": "Meta-Epidemiology Bias Correction v1.0",
+    "data": "57 RoR comparisons from IMPACT-HTA and BMC Medicine 2022",
+    "code": "https://github.com/mahmood726-cyber/meta-epidemiology-bias-correction",
+    "doi": "",
+    "version": "1.0",
+    "date": "2026-03-26",
+    "validation": "DRAFT"
+  },
+  "type": "meta-epidemiology",
+  "primary_estimand": "Ratio of ratios",
+  "validation": {
+    "status": "pass",
+    "checks": [
+      {
+        "name": "single paragraph",
+        "ok": true,
+        "detail": "Body must not contain blank-line paragraph breaks."
+      },
+      {
+        "name": "sentence count",
+        "ok": true,
+        "detail": "Found 7 sentences."
+      },
+      {
+        "name": "word count",
+        "ok": true,
+        "detail": "Found 156 words."
+      },
+      {
+        "name": "no headings",
+        "ok": true,
+        "detail": "No markdown headings allowed in body."
+      },
+      {
+        "name": "no links",
+        "ok": true,
+        "detail": "No links or DOI links allowed in body."
+      },
+      {
+        "name": "result sentence has interval",
+        "ok": true,
+        "detail": "Sentence 4 should include a quantitative result such as a percentage, count, or interval."
+      },
+      {
+        "name": "result sentence has estimand",
+        "ok": true,
+        "detail": "Sentence 4 should name an effect measure or test metric."
+      },
+      {
+        "name": "boundary sentence present",
+        "ok": true,
+        "detail": "Sentence 7 should express a limitation, harm, or scope boundary."
+      }
+    ]
+  },
+  "schema": "e156-v0.2"
+}

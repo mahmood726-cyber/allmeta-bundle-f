@@ -1,0 +1,19 @@
+{
+  "G1_original": "467820/482880",
+  "G1_original_A3": "467822/482880",
+  "G1_fixed": "482878/482880",
+  "G1_fixed_A3": "482880/482880",
+  "G1_fixed_eps": "481953/482880",
+  "G1_fixed_eps_A3": "481955/482880",
+  "G2": "13/13",
+  "planted": "4/4 rejected",
+  "selfchecks": "576960/576960",
+  "oracle_meta": {
+    "round_R_vs_app_n": 1041016,
+    "round_R_vs_app_differ": 964,
+    "rows_with_missing_analysis_number": 0,
+    "oracle_rows": 60360,
+    "oracle_MAs": 7545,
+    "files": 595
+  }
+}

@@ -1,0 +1,6 @@
+R R version 4.6.0 (2026-04-24 ucrt); metafor 5.2.1; dplyr 1.2.1
+analysis: OK
+bayes: OK
+selection: OK
+editorial: OK
+figures: OK

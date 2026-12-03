@@ -1,0 +1,97 @@
+=============================================================
+GENERATING ALL PUBLICATION FIGURES
+=============================================================
+
+Dataset: N = 57 real comparisons
+
+FIGURE 1: Flow Diagram
+-------------------------------------------------------------
+
+
+FLOW DIAGRAM: Data Sources and Selection
+==========================================
+
+┌─────────────────────────────────────────┐
+│  SYSTEMATIC SEARCH FOR                  │
+│  META-EPIDEMIOLOGICAL DATA              │
+└──────────────┬──────────────────────────┘
+               │
+               ├──────────────────────────────┐
+               │                              │
+    ┌──────────▼─────────┐       ┌───────────▼──────────┐
+    │  IMPACT-HTA        │       │  BMC Medicine 2022   │
+    │  Database          │       │  Meta-Epidemio Study │
+    │                    │       │                      │
+    │  N = 8             │       │  N = 49              │
+    └──────────┬─────────┘       └───────────┬──────────┘
+               │                              │
+               └──────────┬───────────────────┘
+                          │
+               ┌──────────▼──────────┐
+               │  COMBINED DATASET   │
+               │  N = 57             │
+               │                     │
+               │  Real comparisons   │
+               │  (No simulation)    │
+               └──────────┬──────────┘
+                          │
+          ┌───────────────┼───────────────┐
+          │               │               │
+   ┌──────▼─────┐  ┌─────▼──────┐  ┌─────▼──────┐
+   │ Standard   │  │ Bias-      │  │ Bayesian   │
+   │ Meta-      │  │ Correction │  │ MCMC       │
+   │ Analysis   │  │ Methods    │  │ Analysis   │
+   │            │  │ (6)        │  │            │
+   └────────────┘  └────────────┘  └────────────┘
+
+EXCLUSIONS:
+• Anglemyer 2014 (N=1,583): Data not publicly available
+• BMC 2024 (N=220): Individual comparison data not extractable
+• Simulated comparisons (N=250): Excluded from primary analysis
+
+FINAL DATASET:
+• N = 57 real comparisons
+• 8 from IMPACT-HTA
+• 49 from BMC Medicine 2022
+• 100% empirical data
+
+✓ Saved Figure 1 (flow diagram)
+
+FIGURE 2: Forest Plot
+-------------------------------------------------------------
+
+✓ Saved Figure 2 (forest plot)
+
+FIGURE 3: Funnel Plot
+-------------------------------------------------------------
+
+✓ Saved Figure 3 (funnel plot)
+
+FIGURE 4: Method Comparison
+-------------------------------------------------------------
+
+✓ Saved Figure 4 (method comparison)
+
+SUPPLEMENTARY FIGURE: Concordance Sensitivity
+-------------------------------------------------------------
+
+✓ Saved Supplementary Figure (concordance sensitivity)
+
+Creating figure legends file...
+
+✓ Saved figure legends
+
+=============================================================
+FIGURE GENERATION COMPLETE
+=============================================================
+
+Generated files:
+  1. FIGURE_1_FLOW_DIAGRAM.txt
+  2. FIGURE_2_FOREST_PLOT.png
+  3. FIGURE_3_FUNNEL_PLOT.png
+  4. FIGURE_4_METHOD_COMPARISON.png
+  5. SUPPLEMENTARY_CONCORDANCE_SENSITIVITY.png
+  6. FIGURE_LEGENDS.txt
+
+All figures ready for manuscript submission!
+

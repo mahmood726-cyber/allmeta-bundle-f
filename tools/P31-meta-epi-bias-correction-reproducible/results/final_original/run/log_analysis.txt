@@ -1,0 +1,141 @@
+=============================================================
+ANALYSIS OF 57 REAL COMPARISONS ONLY
+=============================================================
+
+Dataset filtering:
+  Total in full dataset: 307 
+  Real data only: 57 
+  Excluded (simulated): 250 
+
+Real data sources:
+
+    BMC_2022 BMC_2022_NEW 
+           8           49 
+
+Clean real data: n = 57 
+
+Descriptive statistics:
+  Mean log RoR: 0.06 
+  SD log RoR: 0.516 
+  Mean SE: 0.246 
+  Concordant: 37 ( 64.9 %)
+
+PART 1: Standard Random-Effects Meta-Analysis
+=============================================================
+
+Standard RE results:
+  Pooled RoR: 1.02 
+  95% CI: 0.913 to 1.14 
+  P-value: 0.7256 
+  I²: 91.2 %
+  Tau²: 0.1258 
+
+Prediction interval (95%):
+   0.5 to 2.06 
+
+No significant overall bias (p > 0.05)
+
+PART 2: Hartung-Knapp Robust Variance
+=============================================================
+
+Hartung-Knapp results:
+  Pooled RoR: 1.02 
+  95% CI: 0.905 to 1.15 
+  P-value: 0.7415 
+  t-statistic: 0.332 (df = 56 )
+
+PART 3: Publication Bias Assessment
+=============================================================
+
+PET (Precision-Effect Test):
+  Bias-adjusted RoR: 0.867 
+  P-value: 1.531e-11 
+
+Egger's test for small-study effects:
+  Test statistic: 4.148 
+  P-value: 3.359e-05 
+  ** Evidence of publication bias **
+
+PEESE (recommended when bias detected):
+  Bias-adjusted RoR: 0.906 
+  P-value: 7.157e-11 
+
+PART 4: Limit Meta-Analysis
+=============================================================
+
+Limit meta-analysis (extrapolation to SE=0):
+  Intercept (RoR at infinite precision): 0.867 
+  95% CI: 0.788 0.953 
+  Slope (small-study effect): 0.827 
+  P-value (slope): 0.06944 
+
+PART 5: Bayesian Random-Effects (Conjugate Approximation)
+=============================================================
+
+Bayesian posterior:
+  Posterior mean (log): -0.077 
+  Posterior RoR: 0.926 
+  95% Credible Interval: 0.9 to 0.952 
+
+  P(observational underestimate): 100 %
+  P(observational overestimate): 0 %
+
+COMPREHENSIVE METHOD COMPARISON (N=57 REAL DATA)
+=============================================================
+
+              Method   RoR CI_lower CI_upper P_value
+         Standard RE 1.020    0.913    1.140  0.7256
+       Hartung-Knapp 1.020    0.905    1.150  0.7415
+        PET-adjusted 0.867       NA       NA  0.0000
+      PEESE-adjusted 0.906       NA       NA  0.0000
+ Limit meta-analysis 0.867    0.788    0.953  0.0039
+            Bayesian 0.926    0.900    0.952      NA
+
+Range of RoR: 0.867 to 1.02 
+Variability: 0.153 
+Median RoR: 0.916 
+
+✓ Saved analysis results for N=57 real data
+
+=============================================================
+COMPARISON: N=57 REAL vs N=307 WITH SIMULATION
+=============================================================
+
+Standard Random-Effects:
+  N=57 real:  RoR = 1.02 , p = 0.726 , I² = 91.2 %
+  N=307 full: RoR = 0.990, p = 0.599, I² = 67.1%
+
+Publication bias (Egger's test):
+  N=57 real:  p = 0 
+  N=307 full: p = 0.002
+
+PEESE-adjusted:
+  N=57 real:  RoR = 0.906 
+  N=307 full: RoR = 0.950
+
+Median across all methods:
+  N=57 real:  RoR = 0.916 
+  N=307 full: RoR = 0.958
+
+=============================================================
+CONCLUSIONS: N=57 REAL DATA ANALYSIS
+=============================================================
+
+PRIMARY FINDING:
+  NO SIGNIFICANT OVERALL BIAS (p = 0.73 )
+
+HETEROGENEITY:
+  I² = 91.2 %
+  Prediction interval: 0.5 to 2.06 
+
+PUBLICATION BIAS:
+  Detected (p = 0 )
+  PEESE-adjusted RoR: 0.906 
+
+ROBUSTNESS:
+  Range across methods: 0.867 to 1.02 
+  Median: 0.916 
+
+=============================================================
+ANALYSIS OF 57 REAL COMPARISONS COMPLETE
+=============================================================
